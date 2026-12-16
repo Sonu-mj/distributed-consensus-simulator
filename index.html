@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Distributed Consensus Simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,16 +15,24 @@
   --red:#b42318; --red-bg:#fef3f2; --green:#067647; --green-bg:#ecfdf3; --blue:#175cd3; --blue-bg:#eff4ff;
   --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.06);
 }
-@media(prefers-color-scheme:dark){
-  :root{ --bg:#000000; --surface:#0a0a0a; --surface2:#171717; --ink:#ffffff; --muted:#a3a3a3; --line:#262626; --accent:#ffffff; --accent-bg:#171717; --teal-bg:#0a2e22; --amber-bg:#3a2403; --red-bg:#3d0f0c; --green-bg:#0a2e22; --blue-bg:#16283f; --shadow:none; }
-}
+:root{color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,select,input{font:inherit;min-height:40px}
 button{cursor:pointer}
 .mono{font-family:"JetBrains Mono",monospace}
-.wrap{max-width:1200px;margin:0 auto;padding:30px 20px 36px}
-.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--line)}
+/* laptop-screen frame: everything lives inside one white rectangle */
+.stage{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:#ffffff}
+.screen{width:min(1380px,100%);aspect-ratio:16/9;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);background:#ffffff;border:2px solid #0a0a0a;border-radius:18px;box-shadow:0 20px 55px rgba(0,0,0,.16);display:flex;flex-direction:column;overflow:hidden}
+.pagetabs{display:flex;gap:2px;padding:6px 22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:flex-end}
+.pagetabs button{border:0;background:transparent;padding:9px 14px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;min-height:40px}
+.pagetabs button.on{color:var(--ink);border-bottom-color:#0a0a0a}
+.pagetabs .pgnum{margin-left:auto;padding-bottom:10px;font-size:12.5px;color:var(--muted);font-weight:700}
+.pages{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.page{display:none;flex:1;overflow-y:auto;padding:16px 22px 22px;min-height:0}
+.page.active{display:block}
+@media(max-width:760px){.stage{padding:8px}.screen{aspect-ratio:auto;height:calc(100dvh - 16px);max-height:none;border-radius:14px}.page{padding:14px 14px 18px}.pagetabs{padding:6px 14px 0}}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start;padding:16px 22px 4px}
 .top h1{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:700}
 .top p{color:var(--muted);max-width:640px;line-height:1.65;margin:10px 0 0;font-size:14.5px}
 .live-badge{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);white-space:nowrap}
@@ -33,7 +41,7 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}.packet{transition:none!important}}
 
 /* mode tabs */
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 14px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
 .mode-btn{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;text-align:left;box-shadow:var(--shadow)}
 .mode-btn b{font-size:15px;display:block;font-weight:700}
 .mode-btn small{color:var(--muted);line-height:1.5;display:block;margin-top:3px;font-size:12.5px}
@@ -76,7 +84,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .pill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--surface2)}
 .pill.warn{background:var(--amber-bg);color:var(--amber)}
 .lg{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-#cluster{position:relative;height:480px;background-image:radial-gradient(var(--line) 1px, transparent 1.1px);background-size:24px 24px;overflow:hidden}
+#cluster{position:relative;height:400px;background-image:radial-gradient(var(--line) 1px, transparent 1.1px);background-size:24px 24px;overflow:hidden}
 #cluster svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .center-info{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:150px;pointer-events:none}
 .center-info b{font-size:22px;display:block}.center-info span{font-size:12px;color:var(--muted);line-height:1.4;display:block}
@@ -84,7 +92,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .node:hover{transform:scale(1.04)}
 .node.selected{border-color:var(--ink);box-shadow:0 0 0 4px var(--surface2)}
 .node.leader{border-color:#175cd3;background:#eff4ff}
-@media(prefers-color-scheme:dark){.node.leader{background:#16283f}}
 .node.candidate{border-color:var(--amber);background:var(--amber-bg)}
 .node.down{opacity:.38;filter:grayscale(1);border-style:dashed}
 .node.byz{border-color:var(--red);background:var(--red-bg)}
@@ -116,7 +123,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .ev.election{background:var(--amber-bg)}.ev.commit{background:var(--green-bg)}.ev.fault{background:var(--red-bg)}.ev.client{background:var(--blue-bg)}
 
 /* explainer */
-.explain{margin-top:14px;display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.explain{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .step{background:var(--surface2);border-radius:12px;padding:12px}
 .step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:8px}
@@ -127,29 +134,28 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;line-height:1.6}
 
 /* demo + presenter */
-.demo-bar{background:#0a0a0a;color:#fff;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
-@media(prefers-color-scheme:dark){.demo-bar{background:#fff;color:#000}}
+.demo-bar{background:#0a0a0a;color:#fff;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .demo-bar b{font-size:15px}.demo-bar p{margin:2px 0 0;font-size:13px;opacity:.75;line-height:1.5;max-width:620px}
 .demo-actions{display:flex;gap:8px;flex-wrap:wrap}
 .demo-actions button{border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px}
-@media(prefers-color-scheme:dark){.demo-actions button{border-color:rgba(0,0,0,.25)}}
 .demo-actions button.solid{background:#fff;color:#000;border-color:#fff}
-@media(prefers-color-scheme:dark){.demo-actions button.solid{background:#000;color:#fff;border-color:#000}}
 #narrator{margin-top:12px;border:2px solid #0a0a0a;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;background:#fff}
-@media(prefers-color-scheme:dark){#narrator{border-color:#fff;background:#000}}
 #narrator .num{width:36px;height:36px;border-radius:50%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:15px}
-@media(prefers-color-scheme:dark){#narrator .num{background:#fff;color:#000}}
 #narrator b{font-size:16px;display:block;line-height:1.3}
 #narrator p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
 #narrator .say{margin-top:8px;font-size:13.5px;background:var(--surface2);border-radius:8px;padding:8px 10px;line-height:1.55}
+.flowrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;background:var(--surface);box-shadow:var(--shadow)}
+.flowrow span{font-size:13.5px;color:var(--muted);font-weight:600}
+.flowrow .btn{width:auto;padding:10px 16px}
 .guide{margin-top:14px}
 .guide ol{margin:10px 0 0;padding-left:20px;line-height:1.7;font-size:14px;color:var(--muted)}
 .guide ol b{color:var(--ink)}
 /* present mode - for projector / classroom */
-body.present .wrap{max-width:1440px;padding-top:18px}
+body.present .stage{padding:0}
+body.present .screen{width:100%;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 body.present .top p,body.present footer,body.present .panel h3+p{display:none}
 body.present .top h1{font-size:40px}
-body.present #cluster{height:620px}
+body.present #cluster{height:520px}
 body.present .node{width:124px;height:124px;margin:-62px 0 0 -62px}
 body.present .node b{font-size:18px}body.present .node small{font-size:12px}body.present .node .nlog{font-size:13px}
 body.present #narrator b{font-size:22px}body.present #narrator p,body.present #narrator .say{font-size:16px}
@@ -158,22 +164,33 @@ body.present .center-info b{font-size:30px}body.present .center-info span{font-s
 body.present .btn,body.present button{font-size:15px}
 
 @media(max-width:1020px){.grid{grid-template-columns:1fr 1fr}.cluster-wrap{grid-column:1/-1;order:-1}.stats{grid-template-columns:repeat(3,1fr)}.explain{grid-template-columns:1fr}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.modes{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#cluster{height:400px}.node{width:82px;height:82px;margin:-41px 0 0 -41px}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.modes{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#cluster{height:340px}.node{width:82px;height:82px;margin:-41px 0 0 -41px}.steps{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="stage">
+<div class="screen">
   <header class="top">
     <div>
       <h1>Distributed Consensus Simulator</h1>
-      <p>See how a cluster of machines agrees on a single value. Elect a leader, crash nodes, split the network, add a node that lies, and watch the cluster return to one truth.</p>
+      <p>Five computers, one truth. They pick a leader, copy data to each other, and keep working even when some crash, the network splits, or one of them lies.</p>
     </div>
     <div class="live-badge"><span class="dot"></span><span id="liveLabel">Simulation running · Tick 0</span></div>
   </header>
 
+  <nav class="pagetabs" aria-label="Pages inside the screen">
+    <button class="on" data-page="page-sim">1 · Simulator</button>
+    <button data-page="page-learn">2 · How It Works</button>
+    <button data-page="page-present">3 · Scenarios &amp; Script</button>
+    <span class="pgnum" id="pgNum">Page 1 of 3</span>
+  </nav>
+
+  <div class="pages">
+  <!-- PAGE 1: SIMULATOR -->
+  <section class="page active" id="page-sim">
   <!-- DEMO BAR -->
   <div class="demo-bar">
-    <div><b>Demonstrate in 2 minutes</b><p>Black &amp; white interface. Colour is used only inside the simulation — blue = leader, orange = candidate, green = committed, red = fault. Follow the narrator below, step by step.</p></div>
+    <div><b>Present it in 2 minutes</b><p>The page is black and white. Colour is used only in the simulation: blue means leader, orange means candidate, green means final and safe, red means fault. Follow the steps below, one by one.</p></div>
     <div class="demo-actions">
       <button class="solid" id="presentBtn">⛶ Present Mode</button>
       <button id="autoDemoBtn">▶ Run Auto Demo</button>
@@ -183,17 +200,17 @@ body.present .btn,body.present button{font-size:15px}
   <div id="narrator" aria-live="polite">
     <div class="num" id="narrNum">1</div>
     <div style="flex:1">
-      <b id="narrTitle">Step 1 — Start with the problem</b>
-      <p id="narrText">Five machines, no boss. If one machine changes data, how do all five agree on the same truth — even if some crash or lie?</p>
-      <div class="say" id="narrSay"><b>Say this:</b> “Imagine 5 bank servers. A balance must be identical on all of them. Consensus is the rule that makes that happen.”</div>
+      <b id="narrTitle">Step 1: Start with the problem</b>
+      <p id="narrText">Five computers. No boss. One of them changes some data. How do all five agree on the same answer, even if some stop working, or one of them lies?</p>
+      <div class="say" id="narrSay"><b>Say this:</b> “Think of 5 bank computers. The money in an account must be the same on all five. Consensus is the rule that makes this happen.”</div>
     </div>
   </div>
 
   <!-- MODES -->
   <div class="modes" role="tablist" aria-label="Consensus algorithm">
-    <button class="mode-btn active" data-mode="raft" role="tab"><b>Raft</b><small>Leader election and log replication. The algorithm behind production systems like etcd and Consul.</small></button>
-    <button class="mode-btn" data-mode="paxos" role="tab"><b>Paxos</b><small>Ballots, promises and accepts. The classic protocol, and the root of systems like Google Spanner.</small></button>
-    <button class="mode-btn" data-mode="pbft" role="tab"><b>PBFT</b><small>Byzantine fault tolerance. Consensus holds even when a node lies. The blockchain approach.</small></button>
+    <button class="mode-btn active" data-mode="raft" role="tab"><b>Raft</b><small>One leader is picked, and the log is copied to all. Used in real systems like etcd and Consul.</small></button>
+    <button class="mode-btn" data-mode="paxos" role="tab"><b>Paxos</b><small>Rounds and votes decide each value. The classic method, used in systems like Google Spanner.</small></button>
+    <button class="mode-btn" data-mode="pbft" role="tab"><b>PBFT</b><small>Works even when a node lies. The method blockchains use.</small></button>
   </div>
 
   <!-- STATS -->
@@ -201,7 +218,7 @@ body.present .btn,body.present button{font-size:15px}
     <div class="stat"><label id="stat1Label">Current Term</label><strong id="stat1">1</strong><span id="stat1Sub">election cycle</span></div>
     <div class="stat"><label id="stat2Label">Leader</label><strong id="stat2">—</strong><span id="stat2Sub">no leader yet</span></div>
     <div class="stat"><label>Quorum</label><strong id="statQuorum">3 / 5</strong><span>majority required</span></div>
-    <div class="stat"><label id="stat4Label">Committed</label><strong id="stat4">0</strong><span id="stat4Sub">locked on a quorum</span></div>
+    <div class="stat"><label id="stat4Label">Committed</label><strong id="stat4">0</strong><span id="stat4Sub">safe on most nodes</span></div>
     <div class="stat"><label>Elections / Rounds</label><strong id="statElections">0</strong><span>so far</span></div>
     <div class="stat"><label>Messages</label><strong id="statMsgs">0</strong><span>sent over the network</span></div>
   </section>
@@ -245,7 +262,7 @@ body.present .btn,body.present button{font-size:15px}
     <!-- CLUSTER -->
     <section class="panel cluster-panel cluster-wrap">
       <div class="cluster-head">
-        <b id="clusterTitle">Raft Cluster: Leader Election and Log Replication</b>
+        <b id="clusterTitle">Raft: one leader, one shared log</b>
         <span style="display:flex;gap:6px;flex-wrap:wrap">
           <span class="pill" id="phasePill">Phase: Election</span>
           <span class="pill warn" id="healthPill">Healthy</span>
@@ -262,7 +279,7 @@ body.present .btn,body.present button{font-size:15px}
     <aside>
       <div class="panel" style="margin-bottom:14px">
         <h3 id="inspTitle">Node 1 — Inspector</h3>
-        <p>The live internal state of the selected node.</p>
+        <p>What is happening inside the node you clicked.</p>
         <div id="inspector"></div>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn danger" id="inspCrash">Crash Node</button>
@@ -280,13 +297,17 @@ body.present .btn,body.present button{font-size:15px}
   <!-- LOG STRIP -->
   <section class="logstrip">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
-      <b style="font-size:15px" id="logTitle">Replicated Log: every node keeps a copy</b>
-      <span style="font-size:12.5px;color:var(--muted)">Solid border = committed · Dashed = not yet on a quorum</span>
+      <b style="font-size:15px" id="logTitle">The shared log: every node keeps a copy</b>
+      <span style="font-size:12.5px;color:var(--muted)">Solid line means final · Dashed line means not final yet</span>
     </div>
     <div id="logRows" style="margin-top:8px"></div>
   </section>
 
-  <!-- SCENARIOS + EXPLAIN -->
+    <div class="flowrow"><span>First, run the simulation here. Then go to page 2 to learn how it works.</span><button class="btn primary" data-goto="page-learn">Next: How It Works →</button></div>
+  </section><!-- /page-sim -->
+
+  <!-- PAGE 2: HOW IT WORKS -->
+  <section class="page" id="page-learn">
   <section class="explain">
     <div class="panel">
       <h3 id="explainTitle">How Raft works</h3>
@@ -294,37 +315,46 @@ body.present .btn,body.present button{font-size:15px}
       <div class="steps" id="steps"></div>
     </div>
     <div>
+      <div class="panel">
+        <h3>Quorum: the majority rule</h3>
+        <p>In a group of 5 nodes, 3 yes votes make a decision final. Two different decisions can never both be final, because any two groups of 3 share at least one node.</p>
+        <div class="quorum-viz" id="quorumViz"></div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:8px" id="quorumNote">3 yes and 2 no still works. This is why these groups use odd numbers: 3, 5, 7.</p>
+      </div>
+    </div>
+  </section>
+    <div class="flowrow"><span>Now you know the idea. Page 3 has the three famous problems, and the full script to say out loud.</span><button class="btn primary" data-goto="page-present">Next: Scenarios &amp; Script →</button></div>
+  </section><!-- /page-learn -->
+
+  <!-- PAGE 3: SCENARIOS + PRESENTER SCRIPT -->
+  <section class="page" id="page-present">
       <div class="panel" style="margin-bottom:14px">
         <h3>One-Click Scenarios</h3>
-        <p>The three situations that come up in every exam and interview. Run them yourself.</p>
+        <p>The three problems that come up in every exam and interview. Run one, and it takes you back to the Simulator page so you can watch it happen.</p>
         <button class="scenario" id="scLeader"><b>Crash the leader</b><span>The leader goes down, heartbeats stop, and followers call an election. How long until a new leader is in place?</span></button>
         <button class="scenario" id="scPartition"><b>Split-brain (2 vs 3)</b><span>The network splits in two. The smaller side cannot elect a leader. The quorum is what protects the cluster.</span></button>
         <button class="scenario" id="scByz" style="margin:0"><b>The lying node (best in PBFT)</b><span>What if one node spreads a false value? Switch to PBFT and run this scenario.</span></button>
       </div>
-      <div class="panel">
-        <h3>Quorum: the majority rule</h3>
-        <p>In a 5-node cluster, agreement from 3 nodes makes a decision final. Two different decisions can never both be final, because any two majorities share at least one node.</p>
-        <div class="quorum-viz" id="quorumViz"></div>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:8px" id="quorumNote">3 yes and 2 no still commits. This is why clusters run in odd sizes: 3, 5, 7.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="panel guide">
     <h3>Presenter script — explain it in this order</h3>
-    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:4px 0 0">Use <b style="color:var(--ink)">Next Step</b> in the black bar above. Each step changes the narrator and runs the action for you, so you only talk — you don't hunt for buttons.</p>
+    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:4px 0 0">Use <b style="color:var(--ink)">Next Step</b> in the black bar on the Simulator page. Each step runs the action for you and changes the text in the narrator box. You only have to talk. You do not have to search for buttons.</p>
     <ol>
-      <li><b>The problem</b> — many machines, one truth. No central boss.</li>
-      <li><b>Election (Raft)</b> — heartbeats stop → a follower becomes candidate → majority votes → one leader.</li>
-      <li><b>Replication</b> — client sends a value to the leader → leader copies it to followers.</li>
-      <li><b>Commit / Quorum</b> — majority (3 of 5) has it = committed = it can never be lost.</li>
-      <li><b>Failure</b> — crash the leader → watch a new election. Then try partition and the lying node in PBFT.</li>
+      <li><b>The problem:</b> many computers, one truth. No boss in the middle.</li>
+      <li><b>Election (Raft):</b> the heartbeats stop, a follower stands up, most nodes vote, one leader wins.</li>
+      <li><b>Copy:</b> the user sends a value to the leader, and the leader copies it to all followers.</li>
+      <li><b>Commit:</b> when most nodes (3 of 5) have it, it is final. It can never be lost.</li>
+      <li><b>Failure:</b> crash the leader and watch a new election. Then try the split network, and the lying node in PBFT.</li>
     </ol>
-    <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px"><b style="color:var(--ink)">Projector tip:</b> Turn on Present Mode, press F11 for full screen, and keep speed at 1×. Everything important is in the centre diagram and the narrator — read the narrator line out loud and you are presenting.</p>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px"><b style="color:var(--ink)">Projector tip:</b> Turn on Present Mode, press F11 for full screen, and keep the speed at 1×. The two things to look at are the diagram in the middle and the narrator box. Just read the narrator line out loud, and you are presenting.</p>
   </section>
 
-  <footer>This simulator runs entirely in the browser, with no server. Timers and message delays follow real Raft election timeouts (150–300 ms), slowed down so each step is easy to follow.<br>Raft: Ongaro and Ousterhout (2014) · Paxos: Lamport (1998) · PBFT: Castro and Liskov (1999)</footer>
-</div>
+    <div class="flowrow"><span>That is the full flow. Go back to page 1 and run it live.</span><button class="btn primary" data-goto="page-sim">← Back to Simulator</button></div>
+  <footer>This simulator runs fully in your browser. There is no server. The timers and message speeds follow real Raft timing (150 to 300 ms), slowed down so you can follow each step.<br>Raft: Ongaro and Ousterhout (2014) · Paxos: Lamport (1998) · PBFT: Castro and Liskov (1999)</footer>
+  </section><!-- /page-present -->
+  </div><!-- /pages -->
+</div><!-- /screen -->
+</div><!-- /stage -->
 
 <script>
 (function(){
@@ -675,7 +705,7 @@ function renderStats(){
   if(mode==='raft'){ var l=raftLeader();
     $('stat1Label').textContent='Current Term'; $('stat1').textContent=l?l.term:Math.max.apply(null,nodes.map(function(n){return n.term}));
     $('stat2Label').textContent='Leader'; $('stat2').textContent=l?'Node '+(l.id+1):'—'; $('stat2Sub').textContent=l?'sending heartbeats':'election pending';
-    $('stat4Label').textContent='Committed'; var c=l?l.commit+1:(nodes[0]?nodes[0].commit+1:0); $('stat4').textContent=c; $('stat4Sub').textContent='entries locked on a quorum';
+    $('stat4Label').textContent='Committed'; var c=l?l.commit+1:(nodes[0]?nodes[0].commit+1:0); $('stat4').textContent=c; $('stat4Sub').textContent='entries safe on most nodes';
     if(!l) $('phasePill').textContent='Phase: Election in progress'; else $('phasePill').textContent='Phase: Leader stable · Heartbeat';
   }
   if(mode==='paxos'){
@@ -696,21 +726,21 @@ function renderAll(){ renderNodes(); renderLogs(); renderInspector(); renderStat
 
 /* ---------- mode content ---------- */
 var MODE_INFO={
-  raft:{title:'Raft Cluster: Leader Election and Log Replication', logTitle:'Replicated Log: every node keeps a copy', explainTitle:'How Raft works', intro:'Three things happen again and again. The whole system is built from them.', hint:'In Raft, the request goes to the leader. If there is no leader, it waits for an election.', steps:[
-    ['Leader Election','If a follower gets no heartbeat in time, it becomes a candidate, raises its term and asks for votes. A majority makes it leader.'],
-    ['Log Replication','The leader writes the client entry in its log and sends it to all followers with AppendEntries.'],
-    ['Commit','Once a majority holds the entry, the leader commits it and tells everyone. A committed entry is never lost.'],
-    ['Safety','If an old leader returns, its uncommitted entries are overwritten by the new leader\u2019s log. One term, one leader.']]},
-  paxos:{title:'Paxos Cluster: Proposer, Acceptor, Learner', logTitle:'Chosen Values: once chosen, always chosen', explainTitle:'How Paxos works', intro:'There is no fixed leader. Every value is decided in two phases, under a ballot number.', hint:'In Paxos, any node can be a proposer. A higher ballot beats a lower one.', steps:[
-    ['Phase 1a: Prepare','The proposer picks a higher ballot number and sends Prepare to all acceptors.'],
-    ['Phase 1b: Promise','An acceptor promises never to accept a lower ballot again, and reports any value it already accepted.'],
-    ['Phase 2: Accept','With a majority of promises, the proposer sends its value. If an older value came back, it must send that one. That is the safety rule.'],
-    ['Learn: Chosen','A majority accepting means the value is CHOSEN. No other value can ever be chosen for that slot.']]},
-  pbft:{title:'PBFT Cluster: Byzantine Fault Tolerance (f = 1)', logTitle:'Executed Requests: one truth, Byzantine nodes included', explainTitle:'How PBFT works', intro:'Here a node can do worse than crash: it can lie. So every request is cross-checked in three phases.', hint:'In PBFT, the primary sends the request, then all replicas cross-verify with each other. Make Node 3 Byzantine and watch.', steps:[
-    ['Pre-Prepare','The primary gives the client request a sequence number and broadcasts it to all replicas.'],
-    ['Prepare','Every replica tells the others it saw the request. 2f prepares prove everyone saw the same request.'],
-    ['Commit','Replicas then exchange commits, proof that the prepare quorum really formed and no single node is lying about it.'],
-    ['Execute and Reply','After 2f+1 commits, the request executes. Even f lying nodes cannot change the outcome.']]}
+  raft:{title:'Raft: one leader, one shared log', logTitle:'The shared log: every node keeps a copy', explainTitle:'How Raft works', intro:'The same few things happen again and again. The whole system is built on them.', hint:'In Raft, the request goes to the leader. If there is no leader yet, it waits for the election.', steps:[
+    ['Leader Election','If a follower hears no heartbeat for some time, it stands for election. It raises its term number and asks for votes. Most votes make it the leader.'],
+    ['Copy the Log','The leader writes the new entry in its own log, then sends a copy to every follower.'],
+    ['Commit','When most nodes have the entry, the leader marks it as committed and tells everyone. A committed entry is never lost.'],
+    ['Safety','If an old leader comes back, its extra entries are removed and replaced by the new leader\u2019s log. One term, one leader.']]},
+  paxos:{title:'Paxos: rounds and votes, no fixed leader', logTitle:'Chosen values: once chosen, always chosen', explainTitle:'How Paxos works', intro:'There is no fixed leader. Each value is decided in two steps, under a round number called a ballot.', hint:'In Paxos, any node can propose a value. A higher round number beats a lower one.', steps:[
+    ['Step 1: Prepare','The proposer picks a new, higher round number, called a ballot, and sends Prepare to all acceptors.'],
+    ['Step 1: Promise','An acceptor promises it will not accept an older round. It also tells the proposer about any value it accepted before.'],
+    ['Step 2: Accept','If most acceptors promise, the proposer sends its value. If an old value came back, it must send that old value. This rule keeps Paxos safe.'],
+    ['Chosen','If most acceptors accept, the value is CHOSEN. No other value can ever take its place.']]},
+  pbft:{title:'PBFT: safe even when a node lies', logTitle:'Done requests: one truth for all nodes', explainTitle:'How PBFT works', intro:'Here a node can do worse than crash. It can lie. So every request is checked three times.', hint:'In PBFT, the primary sends the request, then all nodes check with each other. Make Node 3 Byzantine and watch what happens.', steps:[
+    ['Pre-Prepare','The primary gives the request a number and sends it to all the other nodes.'],
+    ['Prepare','Each node tells all the others: I saw this request. When enough nodes say this, it proves they all saw the same one.'],
+    ['Commit','The nodes share one more round of messages. This proves the first round really happened, and no single node is lying about it.'],
+    ['Execute','After enough commit messages, the request is done. Even a few lying nodes cannot change the result.']]}
 };
 function applyMode(){
   var info=MODE_INFO[mode];
@@ -753,20 +783,31 @@ $('byzBtn').onclick=function(){ var n=nodes[2]||nodes[0]; n.byz=!n.byz; pbft.byz
 $('inspCrash').onclick=function(){ var n=nodes[selected]; if(n.down){ n.down=false; n.timeout=randTimeout(); addEvent('Node '+(selected+1)+' recovered.','commit'); } else crashNode(selected); renderAll(); };
 $('inspStepDown').onclick=function(){ var n=nodes[selected]; if(mode==='raft'&&n.state==='leader'){ n.state='follower'; n.timeout=randTimeout(); addEvent('Node '+(selected+1)+' stepped down as leader. A new election will follow.','election'); } else if(mode==='pbft'){ pbft.view++; addEvent('View change. New view '+pbft.view+'; the primary is now Node '+((pbft.view%N)+1)+'.','election'); } else addEvent('This node is not a leader or primary, so there is nothing to step down from.',''); renderAll(); };
 /* scenarios */
-$('scLeader').onclick=function(){ if(mode!=='raft'){ mode='raft'; makeNodes(); applyMode(); } var l=raftLeader(); if(l) crashNode(l.id); else addEvent('No leader has been elected yet. Wait a couple of seconds and try again.',''); renderAll(); };
-$('scPartition').onclick=function(){ if(!partition) $('partitionBtn').click(); };
-$('scByz').onclick=function(){ if(mode!=='pbft'){ mode='pbft'; makeNodes(); applyMode(); addEvent('<b>PBFT mode.</b> Now running the Byzantine scenario.','election'); } if(nodes[2]&&!nodes[2].byz) $('byzBtn').click(); setTimeout(function(){ pbftPropose('TRANSFER ₹100 A→B'); },400); renderAll(); };
+$('scLeader').onclick=function(){ showPage('page-sim'); if(mode!=='raft'){ mode='raft'; makeNodes(); applyMode(); } var l=raftLeader(); if(l) crashNode(l.id); else addEvent('No leader has been elected yet. Wait a couple of seconds and try again.',''); renderAll(); };
+$('scPartition').onclick=function(){ showPage('page-sim'); if(!partition) $('partitionBtn').click(); };
+$('scByz').onclick=function(){ showPage('page-sim'); if(mode!=='pbft'){ mode='pbft'; makeNodes(); applyMode(); addEvent('<b>PBFT mode.</b> Now running the Byzantine scenario.','election'); } if(nodes[2]&&!nodes[2].byz) $('byzBtn').click(); setTimeout(function(){ pbftPropose('TRANSFER ₹100 A→B'); },400); renderAll(); };
 window.addEventListener('resize', function(){ renderNodes(); });
+
+/* ---------- pages: one screen, three pages, one flow ---------- */
+var PAGE_IDS=['page-sim','page-learn','page-present'];
+function showPage(id){
+  PAGE_IDS.forEach(function(p){ var el=document.getElementById(p); if(el) el.classList.toggle('active', p===id); });
+  document.querySelectorAll('.pagetabs button[data-page]').forEach(function(b){ b.classList.toggle('on', b.dataset.page===id); });
+  var pg=$('pgNum'); if(pg) pg.textContent='Page '+(PAGE_IDS.indexOf(id)+1)+' of 3';
+  if(id==='page-sim') setTimeout(function(){ renderNodes(); },40);
+}
+document.querySelectorAll('.pagetabs button[data-page]').forEach(function(b){ b.onclick=function(){ showPage(b.dataset.page); }; });
+document.querySelectorAll('[data-goto]').forEach(function(b){ b.onclick=function(){ showPage(b.dataset.goto); }; });
 
 /* ---------- presenter / demo ---------- */
 var GUIDE=[
- {t:'Step 1 — Start with the problem',x:'Five machines, no boss. If one machine changes data, how do all five agree on the same truth — even if some crash or lie?',s:'“Imagine 5 bank servers. A balance must be identical on all of them. Consensus is the rule that makes that happen.”',fn:null},
- {t:'Step 2 — Elect one leader (Raft)',x:'Watch the centre. A follower that hears no heartbeat becomes a candidate, asks for votes, and a majority (3 of 5) makes it leader. One term, one leader.',s:'“No leader means no decisions. So first, the cluster elects one — and only a majority can elect.”',fn:null},
- {t:'Step 3 — Send a client request',x:'Clicking Next sends “SET balance = 500” to the leader. The leader writes it in its log and copies it to every follower. Follow the coloured packets.',s:'“The client talks only to the leader. The leader\u2019s job is to copy that one entry everywhere.”',fn:function(){ if(mode==='raft') raftPropose('SET balance = 500'); else $('proposeBtn').click(); }},
- {t:'Step 4 — Quorum makes it permanent',x:'Once 3 of 5 nodes hold the entry, it is COMMITTED (green in the log below). Even if the leader now dies, that entry survives — because the majority still has it.',s:'“Committed does not mean the leader said so. It means the majority has it. That is why it can never be lost.”',fn:null},
- {t:'Step 5 — Crash the leader',x:'The leader is now crashed. Heartbeats stop, followers time out, and a new election starts automatically. Time it — consensus recovers on its own.',s:'“This is the real test. No human fixes it. Watch a new leader appear in a few seconds.”',fn:function(){ var l=raftLeader(); if(l) crashNode(l.id); renderAll(); }},
- {t:'Step 6 — Split the network (split-brain)',x:'The network is split 2 vs 3. The side with 2 can never reach quorum 3, so it can never commit anything wrong. Only the majority side keeps working.',s:'“Two truths can never both win, because any two majorities always share at least one node.”',fn:function(){ if(!partition) $('partitionBtn').click(); }},
- {t:'Step 7 — Heal and finish',x:'Partition healed, all nodes alive again. Switch the tabs at the top to Paxos (ballots, no fixed leader) and PBFT (works even when a node lies) and repeat Steps 3–5.',s:'“Same quorum idea, three algorithms. Raft elects, Paxos ballots, PBFT cross-checks liars. That is the whole story.”',fn:function(){ if(partition) $('partitionBtn').click(); $('healBtn').click(); }}
+ {t:'Step 1: Start with the problem',x:'Five computers. No boss. One of them changes some data. How do all five agree on the same answer, even if some stop working, or one of them lies?',s:'“Think of 5 bank computers. The money in an account must be the same on all five. Consensus is the rule that makes this happen.”',fn:null},
+ {t:'Step 2: Pick one leader (Raft)',x:'Look at the middle of the screen. A node that hears nothing for some time stands up and asks for votes. If most nodes (3 of 5) say yes, it becomes the leader. One round, one leader.',s:'“With no leader, no work can start. So first, the group picks one leader. And only a majority can pick one.”',fn:null},
+ {t:'Step 3: Send a request',x:'Pressing Next sends “SET balance = 500” to the leader. The leader writes it in its log and sends a copy to every follower. Follow the moving dots on the screen.',s:'“The user talks only to the leader. The leader has one job: copy that entry to all the others.”',fn:function(){ if(mode==='raft') raftPropose('SET balance = 500'); else $('proposeBtn').click(); }},
+ {t:'Step 4: A majority makes it final',x:'When 3 of the 5 nodes have the entry, it is COMMITTED. You can see it in green in the log below. Even if the leader dies now, the entry is safe, because most nodes still have it.',s:'“Committed does not mean the leader said so. It means most nodes have it. That is why it can never be lost.”',fn:null},
+ {t:'Step 5: Crash the leader',x:'The leader is now off. The heartbeats stop. The followers wait, then start a new election on their own. Time it. The group fixes itself, with no help from anyone.',s:'“This is the real test. No person fixes it. Watch, a new leader comes up in a few seconds.”',fn:function(){ var l=raftLeader(); if(l) crashNode(l.id); renderAll(); }},
+ {t:'Step 6: Split the network',x:'The network is now split: 2 nodes on one side, 3 on the other. The side with 2 can never get 3 votes, so it can never save a wrong answer. Only the bigger side keeps working.',s:'“Two truths can never both win. Any two majorities always share at least one node.”',fn:function(){ if(!partition) $('partitionBtn').click(); }},
+ {t:'Step 7: Heal and finish',x:'The split is fixed and all nodes are back. Now use the tabs at the top to try Paxos, which has no fixed leader, and PBFT, which works even when a node lies. Do steps 3 to 5 again in both.',s:'“One simple idea, three methods. Raft picks a leader. Paxos uses rounds and votes. PBFT checks for liars. That is the full story.”',fn:function(){ if(partition) $('partitionBtn').click(); $('healBtn').click(); }}
 ];
 var guideIdx=0;
 function showGuide(i){
@@ -775,7 +816,7 @@ function showGuide(i){
   $('narrNum').textContent=String(guideIdx+1);
   $('narrTitle').textContent=g.t; $('narrText').textContent=g.x; $('narrSay').innerHTML='<b>Say this:</b> '+g.s;
   if(g.fn) g.fn();
-  $('narrator').scrollIntoView({behavior:'smooth',block:'nearest'});
+  showPage('page-sim');
 }
 $('guideNextBtn').onclick=function(){ showGuide(guideIdx+1); };
 $('presentBtn').onclick=function(){ document.body.classList.toggle('present'); var on=document.body.classList.contains('present'); this.textContent=on?'✕ Exit Present Mode':'⛶ Present Mode'; setTimeout(renderNodes,60); };
@@ -791,13 +832,16 @@ document.addEventListener('keydown',function(e){
   if(e.key===' '){ e.preventDefault(); $('playBtn').click(); }
   if(e.key==='ArrowRight') showGuide(guideIdx+1);
   if(e.key==='ArrowLeft') showGuide(guideIdx-1);
+  if(e.key==='1') showPage('page-sim');
+  if(e.key==='2') showPage('page-learn');
+  if(e.key==='3') showPage('page-present');
   if(e.key.toLowerCase()==='p') $('presentBtn').click();
 });
 
 /* ---------- boot ---------- */
 makeNodes(); applyMode();
-addEvent('Cluster booted: 5 nodes, all followers, Term 1. Election timeouts are running; the first leader will be elected shortly.','election');
-addEvent('Switch algorithms at the top: Raft (practical), Paxos (theory), PBFT (Byzantine). All three run on the same quorum rule.','');
+addEvent('Cluster started: 5 nodes, all followers, Term 1. The first leader will be picked in a few seconds.','election');
+addEvent('Pick a method at the top: Raft, Paxos, or PBFT. All three work on the same rule: most nodes must agree.','');
 renderAll(); startTimer();
 // first proposal demo after leader settles
 setTimeout(function(){ if(mode==='raft') raftPropose('SET balance = 500'); }, 2600);
