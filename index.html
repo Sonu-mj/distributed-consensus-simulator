@@ -11,19 +11,24 @@
 <style>
 :root{
   --bg:#ffffff; --surface:#ffffff; --surface2:#f5f5f5; --ink:#0a0a0a; --muted:#525252; --line:#e5e5e5;
-  --accent:#0a0a0a; --accent-bg:#f5f5f5; --teal:#067647; --teal-bg:#ecfdf3; --amber:#b54708; --amber-bg:#fffaeb;
+  --accent:#175cd3; --accent-bg:#eff4ff; --teal:#067647; --teal-bg:#ecfdf3; --amber:#b54708; --amber-bg:#fffaeb;
   --red:#b42318; --red-bg:#fef3f2; --green:#067647; --green-bg:#ecfdf3; --blue:#175cd3; --blue-bg:#eff4ff;
   --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.06);
 }
-:root{color-scheme:light}
+:root{color-scheme:only light}
+html{background:#ffffff !important}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#ffffff;--surface:#ffffff;--surface2:#f5f5f5;--ink:#0a0a0a;--muted:#525252;--line:#e5e5e5;--accent:#175cd3;--accent-bg:#eff4ff}
+  html,body,.stage,.screen,.page,.panel,.stat,.mode-btn{background:#ffffff !important;color:#0a0a0a !important}
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#ffffff !important;color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,select,input{font:inherit;min-height:40px}
 button{cursor:pointer}
 .mono{font-family:"JetBrains Mono",monospace}
 /* laptop-screen frame: everything lives inside one white rectangle */
 .stage{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:#ffffff}
-.screen{width:min(1380px,100%);aspect-ratio:16/9;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);background:#ffffff;border:2px solid #0a0a0a;border-radius:18px;box-shadow:0 20px 55px rgba(0,0,0,.16);display:flex;flex-direction:column;overflow:hidden}
+.screen{width:min(1380px,100%);aspect-ratio:16/9;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);background:#ffffff;border:1px solid #d4d4d4;border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.08);display:flex;flex-direction:column;overflow:hidden}
 .pagetabs{display:flex;gap:2px;padding:6px 22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:flex-end}
 .pagetabs button{border:0;background:transparent;padding:9px 14px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;min-height:40px}
 .pagetabs button.on{color:var(--ink);border-bottom-color:#0a0a0a}
@@ -63,8 +68,8 @@ button{cursor:pointer}
 .lbl{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:16px 0 8px}
 .lbl:first-child{margin-top:0}
 .btn{border:1px solid var(--line);background:var(--surface2);border-radius:11px;padding:9px 12px;font-weight:700;font-size:13.5px;width:100%}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.teal{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn.primary{background:#ffffff;color:var(--ink);border:1.5px solid #0a0a0a}
+.btn.teal{background:var(--blue);color:#ffffff;border-color:var(--blue)}
 .btn.danger{background:var(--red-bg);color:var(--red);border-color:transparent}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg{display:flex;background:var(--surface2);border-radius:11px;padding:3px;gap:3px}
@@ -99,7 +104,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .node .nlog{font-size:11px;color:var(--muted);font-family:"JetBrains Mono",monospace}
 .crown{position:absolute;top:-14px;font-size:16px}
 .packet{position:absolute;width:14px;height:14px;border-radius:50%;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.packet-label{position:absolute;z-index:4;font-size:10px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 6px;border-radius:999px;pointer-events:none;transform:translate(-50%,-50%)}
+.packet-label{position:absolute;z-index:4;font-size:10px;font-weight:800;background:#ffffff;color:var(--ink);border:1px solid #0a0a0a;padding:2px 6px;border-radius:999px;pointer-events:none;transform:translate(-50%,-50%)}
 
 /* logs strip */
 .logstrip{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
@@ -116,7 +121,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .kv b{font-family:"JetBrains Mono",monospace}
 .badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
-.b-leader{background:var(--accent);color:var(--bg)}.b-follower{background:var(--blue-bg);color:var(--blue)}.b-candidate{background:var(--amber-bg);color:var(--amber)}.b-down{background:var(--red-bg);color:var(--red)}
+.b-leader{background:var(--blue-bg);color:var(--blue)}.b-follower{background:var(--blue-bg);color:var(--blue)}.b-candidate{background:var(--amber-bg);color:var(--amber)}.b-down{background:var(--red-bg);color:var(--red)}
 #events{height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .ev{font-size:12.8px;line-height:1.45;padding:8px 10px;border-radius:10px;background:var(--surface2)}
 .ev time{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);display:block}
@@ -126,7 +131,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .explain{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .step{background:var(--surface2);border-radius:12px;padding:12px}
-.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:8px}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--blue-bg);color:var(--blue);border:1px solid #b2ccff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:8px}
 .step b{font-size:13.5px;display:block}.step p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:4px 0 0}
 .quorum-viz{display:flex;gap:6px;margin-top:10px}
 .quorum-viz div{flex:1;height:38px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
@@ -134,13 +139,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;line-height:1.6}
 
 /* demo + presenter */
-.demo-bar{background:#0a0a0a;color:#fff;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.demo-bar b{font-size:15px}.demo-bar p{margin:2px 0 0;font-size:13px;opacity:.75;line-height:1.5;max-width:620px}
+.demo-bar{background:#ffffff;color:var(--ink);border:1.5px solid #0a0a0a;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.demo-bar b{font-size:15px}.demo-bar p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5;max-width:620px}
 .demo-actions{display:flex;gap:8px;flex-wrap:wrap}
-.demo-actions button{border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px}
-.demo-actions button.solid{background:#fff;color:#000;border-color:#fff}
-#narrator{margin-top:12px;border:2px solid #0a0a0a;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;background:#fff}
-#narrator .num{width:36px;height:36px;border-radius:50%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:15px}
+.demo-actions button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px}
+.demo-actions button.solid{background:#ffffff;color:var(--ink);border:1.5px solid #0a0a0a}
+#narrator{margin-top:12px;border:1.5px solid #0a0a0a;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;background:#fff}
+#narrator .num{width:36px;height:36px;border-radius:50%;background:var(--surface2);color:var(--ink);border:1.5px solid #0a0a0a;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:15px}
 #narrator b{font-size:16px;display:block;line-height:1.3}
 #narrator p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
 #narrator .say{margin-top:8px;font-size:13.5px;background:var(--surface2);border-radius:8px;padding:8px 10px;line-height:1.55}
@@ -190,7 +195,7 @@ body.present .btn,body.present button{font-size:15px}
   <section class="page active" id="page-sim">
   <!-- DEMO BAR -->
   <div class="demo-bar">
-    <div><b>Present it in 2 minutes</b><p>The page is black and white. Colour is used only in the simulation: blue means leader, orange means candidate, green means final and safe, red means fault. Follow the steps below, one by one.</p></div>
+    <div><b>Present it in 2 minutes</b><p>White page, black text. Colour is used only in the simulation: blue means leader, orange means candidate, green means final and safe, red means fault. Follow the steps below, one by one.</p></div>
     <div class="demo-actions">
       <button class="solid" id="presentBtn">⛶ Present Mode</button>
       <button id="autoDemoBtn">▶ Run Auto Demo</button>
@@ -338,7 +343,7 @@ body.present .btn,body.present button{font-size:15px}
 
   <section class="panel guide">
     <h3>Presenter script — explain it in this order</h3>
-    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:4px 0 0">Use <b style="color:var(--ink)">Next Step</b> in the black bar on the Simulator page. Each step runs the action for you and changes the text in the narrator box. You only have to talk. You do not have to search for buttons.</p>
+    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:4px 0 0">Use <b style="color:var(--ink)">Next Step</b> in the demo bar on the Simulator page. Each step runs the action for you and changes the text in the narrator box. You only have to talk. You do not have to search for buttons.</p>
     <ol>
       <li><b>The problem:</b> many computers, one truth. No boss in the middle.</li>
       <li><b>Election (Raft):</b> the heartbeats stop, a follower stands up, most nodes vote, one leader wins.</li>
