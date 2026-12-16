@@ -10,64 +10,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f5f9; --surface:#ffffff; --surface2:#eef0f7; --ink:#0f172a; --muted:#64748b; --line:#e2e5ef;
-  --violet:#6d28d9; --violet2:#ede9fe; --teal:#0f766e; --teal-bg:#ccfbf1; --amber:#b45309; --amber-bg:#fef3c7;
-  --red:#dc2626; --red-bg:#fee2e2; --green:#15803d; --green-bg:#dcfce7; --blue:#1d4ed8; --blue-bg:#dbeafe;
-  --radius:18px;
+  --bg:#f7f8fa; --surface:#ffffff; --surface2:#f0f2f5; --ink:#101828; --muted:#667085; --line:#e3e6eb;
+  --accent:#175cd3; --accent-bg:#eff4ff; --teal:#067647; --teal-bg:#ecfdf3; --amber:#b54708; --amber-bg:#fffaeb;
+  --red:#b42318; --red-bg:#fef3f2; --green:#067647; --green-bg:#ecfdf3; --blue:#175cd3; --blue-bg:#eff4ff;
+  --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.05);
 }
 @media(prefers-color-scheme:dark){
-  :root{ --bg:#0a0e1a; --surface:#121828; --surface2:#1a2338; --ink:#e8ecf5; --muted:#94a3b8; --line:#232d47; --violet:#a78bfa; --violet2:#2e1065; --teal-bg:#134e4a; --amber-bg:#451a03; --red-bg:#450a0a; --green-bg:#052e16; --blue-bg:#1e3a5f; }
+  :root{ --bg:#0b0e13; --surface:#12161d; --surface2:#1a2029; --ink:#e9edf3; --muted:#98a2b3; --line:#242c38; --accent:#7aa5f8; --accent-bg:#16283f; --teal-bg:#0a2e22; --amber-bg:#3a2403; --red-bg:#3d0f0c; --green-bg:#0a2e22; --blue-bg:#16283f; --shadow:none; }
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,select,input{font:inherit;min-height:40px}
 button{cursor:pointer}
 .mono{font-family:"JetBrains Mono",monospace}
-.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 28px}
-.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
-.top h1{font-size:clamp(26px,4vw,40px);line-height:.95;margin:0;letter-spacing:-.03em;font-weight:800}
-.top h1 span{color:var(--violet)}
-.top p{color:var(--muted);max-width:620px;line-height:1.6;margin:8px 0 0;font-size:15px}
-.live-badge{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.15);animation:pulse 1.6s infinite}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 20px 36px}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:700}
+.top p{color:var(--muted);max-width:640px;line-height:1.65;margin:10px 0 0;font-size:14.5px}
+.live-badge{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 4px rgba(18,183,106,.14);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}.packet{transition:none!important}}
 
 /* mode tabs */
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.mode-btn{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:left}
-.mode-btn b{font-size:16px;display:block}
-.mode-btn small{color:var(--muted);line-height:1.4;display:block;margin-top:3px}
-.mode-btn.active{border-color:var(--violet);background:var(--violet2)}
-.mode-btn.active b{color:var(--violet)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 14px}
+.mode-btn{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;text-align:left;box-shadow:var(--shadow)}
+.mode-btn b{font-size:15px;display:block;font-weight:700}
+.mode-btn small{color:var(--muted);line-height:1.5;display:block;margin-top:3px;font-size:12.5px}
+.mode-btn.active{border-color:var(--accent);background:var(--accent-bg)}
+.mode-btn.active b{color:var(--accent)}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px}
-.stat label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;font-weight:700}
-.stat strong{display:block;font-size:20px;margin-top:2px}
-.stat span{font-size:12px;opacity:.7}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.stat label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat strong{display:block;font-size:19px;margin-top:3px;font-weight:700}
+.stat span{font-size:12px;color:var(--muted)}
 
 /* layout */
 .grid{display:grid;grid-template-columns:300px 1fr 310px;gap:14px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
 .panel h3{margin:0 0 4px;font-size:15px}
 .panel h3+p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px}
 .lbl{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:16px 0 8px}
 .lbl:first-child{margin-top:0}
 .btn{border:1px solid var(--line);background:var(--surface2);border-radius:11px;padding:9px 12px;font-weight:700;font-size:13.5px;width:100%}
-.btn.primary{background:var(--violet);color:#fff;border-color:var(--violet)}
-.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.teal{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .btn.danger{background:var(--red-bg);color:var(--red);border-color:transparent}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg{display:flex;background:var(--surface2);border-radius:11px;padding:3px;gap:3px}
 .seg button{flex:1;border:0;background:transparent;border-radius:8px;font-weight:700;font-size:13px;min-height:36px}
 .seg button.on{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 input[type=text]{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:10px 12px;font-weight:600}
-input[type=range]{width:100%;accent-color:var(--violet)}
+input[type=range]{width:100%;accent-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;min-height:32px}
-.scenario{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:8px;width:100%;text-align:left;background:transparent}
+.scenario{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;width:100%;text-align:left;background:var(--surface)}
 .scenario b{font-size:13.5px;display:block}.scenario span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
 
 /* cluster */
@@ -76,14 +75,15 @@ input[type=range]{width:100%;accent-color:var(--violet)}
 .cluster-head b{font-size:15px}
 .pill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--surface2)}
 .pill.warn{background:var(--amber-bg);color:var(--amber)}
-#cluster{position:relative;height:480px;background:radial-gradient(circle at 50% 50%, var(--surface2) 0 120px, transparent 121px);overflow:hidden}
+.lg{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#cluster{position:relative;height:480px;background-image:radial-gradient(var(--line) 1px, transparent 1.1px);background-size:24px 24px;overflow:hidden}
 #cluster svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .center-info{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:150px;pointer-events:none}
 .center-info b{font-size:22px;display:block}.center-info span{font-size:12px;color:var(--muted);line-height:1.4;display:block}
-.node{position:absolute;width:98px;height:98px;margin:-49px 0 0 -49px;border-radius:50%;border:3px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:border-color .2s, transform .2s;z-index:3;text-align:center;padding:6px}
+.node{position:absolute;width:98px;height:98px;margin:-49px 0 0 -49px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:border-color .2s, transform .2s;z-index:3;text-align:center;padding:6px}
 .node:hover{transform:scale(1.04)}
 .node.selected{border-color:var(--ink);box-shadow:0 0 0 4px var(--surface2)}
-.node.leader{border-color:var(--violet);background:var(--violet2)}
+.node.leader{border-color:var(--accent);background:var(--accent-bg)}
 .node.candidate{border-color:var(--amber);background:var(--amber-bg)}
 .node.down{opacity:.38;filter:grayscale(1);border-style:dashed}
 .node.byz{border-color:var(--red);background:var(--red-bg)}
@@ -108,7 +108,7 @@ input[type=range]{width:100%;accent-color:var(--violet)}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .kv b{font-family:"JetBrains Mono",monospace}
 .badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
-.b-leader{background:var(--violet);color:#fff}.b-follower{background:var(--blue-bg);color:var(--blue)}.b-candidate{background:var(--amber-bg);color:var(--amber)}.b-down{background:var(--red-bg);color:var(--red)}
+.b-leader{background:var(--accent);color:var(--bg)}.b-follower{background:var(--blue-bg);color:var(--blue)}.b-candidate{background:var(--amber-bg);color:var(--amber)}.b-down{background:var(--red-bg);color:var(--red)}
 #events{height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .ev{font-size:12.8px;line-height:1.45;padding:8px 10px;border-radius:10px;background:var(--surface2)}
 .ev time{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);display:block}
@@ -118,7 +118,7 @@ input[type=range]{width:100%;accent-color:var(--violet)}
 .explain{margin-top:14px;display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .step{background:var(--surface2);border-radius:12px;padding:12px}
-.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:8px}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:8px}
 .step b{font-size:13.5px;display:block}.step p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:4px 0 0}
 .quorum-viz{display:flex;gap:6px;margin-top:10px}
 .quorum-viz div{flex:1;height:38px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
@@ -133,27 +133,27 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Distributed Consensus<br><span>Simulator — Naya</span></h1>
-      <p>Ek hi value par 5 alag machines ka agree karna kitna mushkil hai, khud chala ke dekho. Leader girao, network todo, jhootha node ghusao — phir dekho cluster sach par kaise wapas aata hai.</p>
+      <h1>Distributed Consensus Simulator</h1>
+      <p>See how a cluster of machines agrees on a single value. Elect a leader, crash nodes, split the network, add a node that lies, and watch the cluster return to one truth.</p>
     </div>
     <div class="live-badge"><span class="dot"></span><span id="liveLabel">Simulation running · Tick 0</span></div>
   </header>
 
   <!-- MODES -->
   <div class="modes" role="tablist" aria-label="Consensus algorithm">
-    <button class="mode-btn active" data-mode="raft" role="tab"><b>① Raft</b><small>Leader election + log replication. Jo systems asal me use karte hain — etcd, Consul isi par chalte hain.</small></button>
-    <button class="mode-btn" data-mode="paxos" role="tab"><b>② Paxos</b><small>Ballot, Promise, Accept. Purana, mushkil, lekin theory ka baap. Google Spanner ki jad yahi hai.</small></button>
-    <button class="mode-btn" data-mode="pbft" role="tab"><b>③ PBFT</b><small>Byzantine fault tolerance. Node jhooth bole to bhi consensus. Blockchain wali duniya.</small></button>
+    <button class="mode-btn active" data-mode="raft" role="tab"><b>Raft</b><small>Leader election and log replication. The algorithm behind production systems like etcd and Consul.</small></button>
+    <button class="mode-btn" data-mode="paxos" role="tab"><b>Paxos</b><small>Ballots, promises and accepts. The classic protocol, and the root of systems like Google Spanner.</small></button>
+    <button class="mode-btn" data-mode="pbft" role="tab"><b>PBFT</b><small>Byzantine fault tolerance. Consensus holds even when a node lies. The blockchain approach.</small></button>
   </div>
 
   <!-- STATS -->
   <section class="stats">
     <div class="stat"><label id="stat1Label">Current Term</label><strong id="stat1">1</strong><span id="stat1Sub">election cycle</span></div>
-    <div class="stat"><label id="stat2Label">Leader</label><strong id="stat2">—</strong><span id="stat2Sub">koi nahi, election due</span></div>
-    <div class="stat"><label>Quorum</label><strong id="statQuorum">3 / 5</strong><span>majority chahiye</span></div>
-    <div class="stat"><label id="stat4Label">Committed</label><strong id="stat4">0</strong><span id="stat4Sub">entries sab par pakke</span></div>
-    <div class="stat"><label>Elections / Rounds</label><strong id="statElections">0</strong><span>ab tak hue</span></div>
-    <div class="stat"><label>Messages</label><strong id="statMsgs">0</strong><span>network par bheje</span></div>
+    <div class="stat"><label id="stat2Label">Leader</label><strong id="stat2">—</strong><span id="stat2Sub">no leader yet</span></div>
+    <div class="stat"><label>Quorum</label><strong id="statQuorum">3 / 5</strong><span>majority required</span></div>
+    <div class="stat"><label id="stat4Label">Committed</label><strong id="stat4">0</strong><span id="stat4Sub">locked on a quorum</span></div>
+    <div class="stat"><label>Elections / Rounds</label><strong id="statElections">0</strong><span>so far</span></div>
+    <div class="stat"><label>Messages</label><strong id="statMsgs">0</strong><span>sent over the network</span></div>
   </section>
 
   <div class="grid">
@@ -161,10 +161,10 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
     <aside class="panel">
       <div class="lbl">Simulation</div>
       <div class="btnrow">
-        <button class="btn primary" id="playBtn">⏸ Pause</button>
-        <button class="btn" id="stepBtn">Step →</button>
+        <button class="btn primary" id="playBtn">Pause</button>
+        <button class="btn" id="stepBtn">Step</button>
       </div>
-      <button class="btn" id="resetBtn" style="margin-top:8px">↺ Reset Cluster</button>
+      <button class="btn" id="resetBtn" style="margin-top:8px">Reset Cluster</button>
       <div class="lbl">Cluster Size</div>
       <div class="seg" id="sizeSeg"><button data-n="3">3 nodes</button><button data-n="5" class="on">5 nodes</button><button data-n="7">7 nodes</button></div>
       <div class="lbl">Speed · <span id="speedVal">1.0×</span></div>
@@ -172,7 +172,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
       <div class="lbl">Packet Loss · <span id="lossVal">0%</span></div>
       <input type="range" id="loss" min="0" max="60" step="5" value="0">
 
-      <div class="lbl">Client Request — Value Propose Karo</div>
+      <div class="lbl">Client Request</div>
       <input type="text" id="proposeInput" value="SET balance = 500" maxlength="28">
       <div class="chips">
         <button class="chip" data-val="SET balance = 500">SET balance = 500</button>
@@ -180,22 +180,22 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
         <button class="chip" data-val="ORDER #1042 paid">ORDER #1042 paid</button>
         <button class="chip" data-val="SET city = Pune">SET city = Pune</button>
       </div>
-      <button class="btn teal" id="proposeBtn" style="margin-top:10px">→ Propose to Cluster</button>
-      <p style="font-size:12.5px;color:var(--muted);line-height:1.5" id="proposeHint">Raft me request leader ke paas jati hai. Leader nahi hai to election ka wait karegi.</p>
+      <button class="btn teal" id="proposeBtn" style="margin-top:10px">Propose to Cluster</button>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.5" id="proposeHint">In Raft, the request goes to the leader. If there is no leader, it waits for an election.</p>
 
       <div class="lbl">Fault Injection</div>
       <div class="btnrow">
-        <button class="btn danger" id="crashBtn">💥 Crash Random</button>
-        <button class="btn" id="healBtn">✚ Heal All</button>
+        <button class="btn danger" id="crashBtn">Crash Random Node</button>
+        <button class="btn" id="healBtn">Heal All</button>
       </div>
-      <button class="btn" id="partitionBtn" style="margin-top:8px">✂ Network Partition: OFF</button>
-      <button class="btn danger" id="byzBtn" style="margin-top:8px;display:none">☠ Make Node-3 Byzantine</button>
+      <button class="btn" id="partitionBtn" style="margin-top:8px">Network Partition: OFF</button>
+      <button class="btn danger" id="byzBtn" style="margin-top:8px;display:none">Make Node 3 Byzantine</button>
     </aside>
 
     <!-- CLUSTER -->
     <section class="panel cluster-panel cluster-wrap">
       <div class="cluster-head">
-        <b id="clusterTitle">Raft Cluster — Leader Election & Log Replication</b>
+        <b id="clusterTitle">Raft Cluster: Leader Election and Log Replication</b>
         <span style="display:flex;gap:6px;flex-wrap:wrap">
           <span class="pill" id="phasePill">Phase: Election</span>
           <span class="pill warn" id="healthPill">Healthy</span>
@@ -203,8 +203,8 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
       </div>
       <div id="cluster"><svg id="wires"></svg><div class="center-info"><b id="centerBig">Term 1</b><span id="centerSmall">majority = 3 votes<br>tabhi leader banega</span></div></div>
       <div style="padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">
-        <span>🟣 Leader / Primary</span><span>🟡 Candidate / Proposer</span><span>🔵 Follower / Acceptor</span><span>⚫ Crashed</span><span id="byzLegend" style="display:none">🔴 Byzantine (jhooth bolta hai)</span>
-        <span style="margin-left:auto">Node par click = uski detail →</span>
+        <span><i class="lg" style="background:var(--accent)"></i>Leader / Primary</span><span><i class="lg" style="background:#f79009"></i>Candidate / Proposer</span><span><i class="lg" style="background:#98a2b3"></i>Follower / Acceptor</span><span><i class="lg" style="background:#d0d5dd"></i>Crashed</span><span id="byzLegend" style="display:none"><i class="lg" style="background:var(--red)"></i>Byzantine (lies to the cluster)</span>
+        <span style="margin-left:auto">Click a node to inspect it</span>
       </div>
     </section>
 
@@ -212,7 +212,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
     <aside>
       <div class="panel" style="margin-bottom:14px">
         <h3 id="inspTitle">Node 1 — Inspector</h3>
-        <p>Select kiye node ki andar ki halat, live.</p>
+        <p>The live internal state of the selected node.</p>
         <div id="inspector"></div>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn danger" id="inspCrash">Crash Node</button>
@@ -221,7 +221,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
       </div>
       <div class="panel">
         <h3>Live Event Log</h3>
-        <p>Jo hua, jis order me hua — yahi debugging hai.</p>
+        <p>Every event, in the order it happened.</p>
         <div id="events"></div>
       </div>
     </aside>
@@ -230,8 +230,8 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
   <!-- LOG STRIP -->
   <section class="logstrip">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
-      <b style="font-size:15px" id="logTitle">Replicated Log — har node ki copy</b>
-      <span style="font-size:12.5px;color:var(--muted)">Solid border = committed (pakka) · Dashed = abhi sirf kuch nodes par</span>
+      <b style="font-size:15px" id="logTitle">Replicated Log: every node keeps a copy</b>
+      <span style="font-size:12.5px;color:var(--muted)">Solid border = committed · Dashed = not yet on a quorum</span>
     </div>
     <div id="logRows" style="margin-top:8px"></div>
   </section>
@@ -239,28 +239,28 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px;
   <!-- SCENARIOS + EXPLAIN -->
   <section class="explain">
     <div class="panel">
-      <h3 id="explainTitle">Raft kaise kaam karta hai?</h3>
-      <p id="explainIntro">Teen kaam baar baar hote hain. Inhi teen se pura system banta hai.</p>
+      <h3 id="explainTitle">How Raft works</h3>
+      <p id="explainIntro">Three things happen again and again. The whole system is built from them.</p>
       <div class="steps" id="steps"></div>
     </div>
     <div>
       <div class="panel" style="margin-bottom:14px">
-        <h3>Ek-Click Scenarios</h3>
-        <p>Exam aur interview me yahi teen sawal aate hain. Khud chala ke dekho.</p>
-        <button class="scenario" id="scLeader"><b>👑 Leader ko gira do</b><span>Leader crash → heartbeat band → followers election bulayenge. Kitni der me naya leader?</span></button>
-        <button class="scenario" id="scPartition"><b>✂ Split-Brain (2 vs 3)</b><span>Network do tukdo me. Chhota hissa leader nahi bana sakta — quorum usi ko bachata hai.</span></button>
-        <button class="scenario" id="scByz" style="margin:0"><b>☠ Jhootha node (PBFT me best)</b><span>Ek node galat value failaye to? PBFT mode me ja ke ye scenario chalao.</span></button>
+        <h3>One-Click Scenarios</h3>
+        <p>The three situations that come up in every exam and interview. Run them yourself.</p>
+        <button class="scenario" id="scLeader"><b>Crash the leader</b><span>The leader goes down, heartbeats stop, and followers call an election. How long until a new leader is in place?</span></button>
+        <button class="scenario" id="scPartition"><b>Split-brain (2 vs 3)</b><span>The network splits in two. The smaller side cannot elect a leader. The quorum is what protects the cluster.</span></button>
+        <button class="scenario" id="scByz" style="margin:0"><b>The lying node (best in PBFT)</b><span>What if one node spreads a false value? Switch to PBFT and run this scenario.</span></button>
       </div>
       <div class="panel">
-        <h3>Quorum — Majority ka khel</h3>
-        <p>5 nodes me 3 ki haami = faisla pakka. 2 alag faisle ek saath pakke ho hi nahi sakte, kyuki dono groups me kam se kam 1 node common hoga.</p>
+        <h3>Quorum: the majority rule</h3>
+        <p>In a 5-node cluster, agreement from 3 nodes makes a decision final. Two different decisions can never both be final, because any two majorities share at least one node.</p>
         <div class="quorum-viz" id="quorumViz"></div>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:8px" id="quorumNote">3 ✓ + 2 — = committed. Yahi wajah hai cluster hamesha odd number (3, 5, 7) me rakha jata hai.</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:8px" id="quorumNote">3 yes and 2 no still commits. This is why clusters run in odd sizes: 3, 5, 7.</p>
       </div>
     </div>
   </section>
 
-  <footer>Ye simulator browser me chalta hai — koi server nahi. Timers aur message delays asal Raft ke election timeout (150–300ms) ke pattern par rakhe gaye hain, seekhne ke liye slow kiye hue.<br>Raft paper: Ongaro & Ousterhout (2014) · Paxos: Lamport (1998) · PBFT: Castro & Liskov (1999)</footer>
+  <footer>This simulator runs entirely in the browser, with no server. Timers and message delays follow real Raft election timeouts (150–300 ms), slowed down so each step is easy to follow.<br>Raft: Ongaro and Ousterhout (2014) · Paxos: Lamport (1998) · PBFT: Castro and Liskov (1999)</footer>
 </div>
 
 <script>
@@ -295,7 +295,7 @@ function nodePos(id){
   var rx=w*0.36, ry=h*0.34;
   return {x:w/2+Math.cos(angle)*rx, y:h/2+Math.sin(angle)*ry};
 }
-var PACKET_COLORS={vote:'#f59e0b',heartbeat:'#6d28d9',append:'#6d28d9',prepare:'#f59e0b',promise:'#0ea5e9',accept:'#0f766e',learn:'#15803d',preprepare:'#6d28d9',commit:'#0f766e',reply:'#15803d',byz:'#dc2626'};
+var PACKET_COLORS={vote:'#f79009',heartbeat:'#175cd3',append:'#175cd3',prepare:'#f79009',promise:'#2e90fa',accept:'#067647',learn:'#067647',preprepare:'#175cd3',commit:'#067647',reply:'#067647',byz:'#b42318'};
 function sendPacket(from,to,type,label){
   msgCount++;
   var c=$('cluster'); if(!c.clientWidth) return;
@@ -371,7 +371,7 @@ function raftHeartbeat(leader){
 }
 function raftStartElection(n){
   n.state='candidate'; n.term++; n.votedFor=n.id; n.votes=1; n.timeout=randTimeout(); electionCount++;
-  addEvent('<b>Node '+(n.id+1)+'</b> ko heartbeat nahi mila — Term '+n.term+' me <b>election</b> bulaya, khud ko vote diya.','election');
+  addEvent('<b>Node '+(n.id+1)+'</b> received no heartbeat. It called an <b>election</b> in Term '+n.term+' and voted for itself.','election');
   var gotQuorum=false;
   nodes.forEach(function(f){
     if(f.id===n.id||f.down) return;
@@ -388,7 +388,7 @@ function raftStartElection(n){
         if(n.votes>=quorum() && !gotQuorum){
           gotQuorum=true;
           n.state='leader'; n.heartbeat=0;
-          addEvent('👑 <b>Node '+(n.id+1)+' LEADER bana</b> — '+n.votes+'/'+N+' votes, Term '+n.term+'. Ab client requests yahi lega.','election');
+          addEvent('<b>Node '+(n.id+1)+' is the LEADER</b>: '+n.votes+'/'+N+' votes, Term '+n.term+'. It now takes client requests.','election');
           raftHeartbeat(n);
         }
       } else {
@@ -397,15 +397,15 @@ function raftStartElection(n){
       renderAll();
     }, 260/speed);
   });
-  if(n.votes>=quorum()){ n.state='leader'; addEvent('👑 <b>Node '+(n.id+1)+' LEADER</b> — single-node majority.','election'); }
+  if(n.votes>=quorum()){ n.state='leader'; addEvent('<b>Node '+(n.id+1)+' is the LEADER</b>: single-node majority.','election'); }
   renderAll();
 }
 function raftPropose(value){
   var leader=raftLeader();
-  if(!leader){ pendingProposals.push(value); addEvent('Client request <span class="mono">"'+value+'"</span> queue me — leader nahi hai, election ka wait.','client'); return; }
+  if(!leader){ pendingProposals.push(value); addEvent('Client request <span class="mono">"'+value+'"</span> is queued. There is no leader yet, so it waits for an election.','client'); return; }
   var entry={term:leader.term, value:value};
   leader.log.push(entry);
-  addEvent('Client → Leader Node '+(leader.id+1)+': <span class="mono">"'+value+'"</span> log index '+leader.log.length+' par likha, replication shuru.','client');
+  addEvent('Client to Leader Node '+(leader.id+1)+': <span class="mono">"'+value+'"</span> written at log index '+leader.log.length+'. Replication started.','client');
   var acks=1; var idx=leader.log.length-1;
   nodes.forEach(function(f){
     if(f.id===leader.id||f.down) return;
@@ -417,7 +417,7 @@ function raftPropose(value){
       acks++; sendPacket(f.id,leader.id,'append','ACK');
       if(acks>=quorum() && leader.commit<idx){
         leader.commit=idx;
-        addEvent('✅ <b>COMMITTED:</b> <span class="mono">"'+value+'"</span> — '+acks+' nodes par copy ho gaya (quorum '+quorum()+'). Ab ye kabhi gayab nahi hoga.','commit');
+        addEvent('<b>COMMITTED:</b> <span class="mono">"'+value+'"</span> is now on '+acks+' nodes (quorum '+quorum()+'). It can never be lost.','commit');
         raftHeartbeat(leader);
       }
       renderAll();
@@ -429,15 +429,15 @@ function raftPropose(value){
 
 /* ---------- PAXOS ---------- */
 function paxosPropose(value){
-  if(paxos.busy){ addEvent('Ek Paxos round chal raha hai — pehle use khatam hone do.',''); return; }
+  if(paxos.busy){ addEvent('A Paxos round is already running. Let it finish first.',''); return; }
   paxos.busy=true;
   var proposer=paxos.proposer % N; while(nodes[proposer] && nodes[proposer].down) proposer=(proposer+1)%N;
   paxos.proposer=proposer+1;
   paxos.ballot++;
   var ballot=paxos.ballot; electionCount++;
   nodes[proposer].state='candidate';
-  $('phasePill').textContent='Phase: 1a — Prepare (Ballot '+ballot+')';
-  addEvent('<b>Proposer Node '+(proposer+1)+'</b> ne Ballot '+ballot+' ke saath <span class="mono">"'+value+'"</span> propose kiya. Phase 1: Prepare bheja.','election');
+  $('phasePill').textContent='Phase 1a: Prepare (Ballot '+ballot+')';
+  addEvent('<b>Proposer Node '+(proposer+1)+'</b> proposed <span class="mono">"'+value+'"</span> with Ballot '+ballot+'. Phase 1: Prepare sent.','election');
   broadcast(proposer,'prepare','Prepare '+ballot);
   var promises=0, highestAcc=-1, highestVal=null;
   nodes.forEach(function(a){
@@ -454,13 +454,13 @@ function paxosPropose(value){
   setTimeout(function(){
     promises++; // self
     var finalValue = highestVal!==null ? highestVal : value;
-    if(highestVal!==null) addEvent('⚠ Ek acceptor ke paas pehle se accepted value thi — Paxos ka niyam: proposer ko <b>wahi purani value</b> aage badhani padegi: <span class="mono">"'+finalValue+'"</span>','');
+    if(highestVal!==null) addEvent('An acceptor already holds an accepted value. Paxos rules force the proposer to carry <b>that same value</b> forward: <span class="mono">"'+finalValue+'"</span>','');
     if(promises<quorum()){
-      addEvent('❌ Ballot '+ballot+' fail — sirf '+promises+' promises, quorum '+quorum()+' chahiye tha. Bade ballot se dobara try hoga.','fault');
+      addEvent('Ballot '+ballot+' failed: only '+promises+' promises, quorum is '+quorum()+'. It will retry with a higher ballot.','fault');
       paxos.busy=false; nodes[proposer].state='follower'; renderAll(); return;
     }
-    $('phasePill').textContent='Phase: 2a — Accept (Ballot '+ballot+')';
-    addEvent('Phase 1 pass ('+promises+' promises). Phase 2: Accept bheja — value <span class="mono">"'+finalValue+'"</span>','');
+    $('phasePill').textContent='Phase 2a: Accept (Ballot '+ballot+')';
+    addEvent('Phase 1 passed ('+promises+' promises). Phase 2: Accept sent with value <span class="mono">"'+finalValue+'"</span>','');
     broadcast(proposer,'accept','Accept');
     var accepted=1;
     nodes.forEach(function(a){
@@ -475,9 +475,9 @@ function paxosPropose(value){
       if(accepted>=quorum()){
         paxos.chosen.push({ballot:ballot, value:finalValue});
         nodes.forEach(function(a){ if(!a.down && !a.log.find(function(e){return e.value===finalValue})) a.log.push({term:ballot,value:finalValue}); a.commit=a.log.length-1; });
-        addEvent('✅ <b>CHOSEN:</b> <span class="mono">"'+finalValue+'"</span> — '+accepted+' acceptors ne accept kiya. Paxos me ek ballot par ek hi value chosen ho sakti hai.','commit');
+        addEvent('<b>CHOSEN:</b> <span class="mono">"'+finalValue+'"</span>, accepted by '+accepted+' acceptors. In Paxos, only one value can be chosen for a ballot.','commit');
         broadcast(proposer,'learn','Chosen!');
-      } else addEvent('❌ Accept phase fail — '+accepted+' accepted, quorum nahi mila.','fault');
+      } else addEvent('Accept phase failed: '+accepted+' accepted, quorum not reached.','fault');
       paxos.busy=false; nodes[proposer].state='follower'; renderAll();
     }, 750/speed);
     renderAll();
@@ -487,20 +487,20 @@ function paxosPropose(value){
 /* ---------- PBFT ---------- */
 function pbftPrimary(){ var p=pbft.view%N; return nodes[p] }
 function pbftPropose(value){
-  if(pbft.busy){ addEvent('Ek PBFT request chal raha hai — rukho.',''); return; }
+  if(pbft.busy){ addEvent('A PBFT request is already running.',''); return; }
   var primary=pbftPrimary();
-  if(!primary||primary.down){ addEvent('Primary (Node '+(primary?primary.id+1:'?')+') down hai — View Change chahiye. Heal karo ya Reset.','fault'); return; }
+  if(!primary||primary.down){ addEvent('Primary (Node '+(primary?primary.id+1:'?')+') is down. A view change is needed: heal the node or reset the cluster.','fault'); return; }
   pbft.busy=true; pbft.seq++; var seq=pbft.seq;
   pbft.phase='Pre-Prepare'; $('phasePill').textContent='Phase: Pre-Prepare · Seq '+seq;
-  addEvent('Client → Primary Node '+(primary.id+1)+': <span class="mono">"'+value+'"</span> · Seq '+seq+' · <b>Pre-Prepare</b> broadcast.','client');
+  addEvent('Client to Primary Node '+(primary.id+1)+': <span class="mono">"'+value+'"</span> · Seq '+seq+' · <b>Pre-Prepare</b> broadcast.','client');
   broadcast(primary.id,'preprepare','PrePrep '+seq);
   setTimeout(function(){
     pbft.phase='Prepare'; $('phasePill').textContent='Phase: Prepare · Seq '+seq;
-    addEvent('<b>Prepare phase:</b> har replica dusre sab ko "maine dekha, sahi hai" bhejta hai. 2f = '+(2*1)+' prepares chahiye (f=1 Byzantine bardasht).','');
+    addEvent('<b>Prepare phase:</b> every replica tells the others it saw the request and verified it. 2f = '+(2*1)+' prepares are needed (tolerates f = 1 Byzantine).','');
     nodes.forEach(function(a){ if(a.down) return; nodes.forEach(function(b){ if(b.id!==a.id && !b.down && canTalk(a.id,b.id)) sendPacket(a.id,b.id, a.byz?'byz':'prepare', a.byz?'FAKE':'Prep'); }); });
     setTimeout(function(){
       pbft.phase='Commit'; $('phasePill').textContent='Phase: Commit · Seq '+seq;
-      addEvent('<b>Commit phase:</b> Prepare quorum mil gaya. Ab sab ek dusre ko commit bhejte hain — taaki koi baad me mukar na sake.','');
+      addEvent('<b>Commit phase:</b> the prepare quorum is in. Replicas now exchange commits, so no one can deny it later.','');
       nodes.forEach(function(a){ if(a.down||a.byz) return; nodes.forEach(function(b){ if(b.id!==a.id && !b.down && canTalk(a.id,b.id)) sendPacket(a.id,b.id,'commit','Commit'); }); });
       setTimeout(function(){
         var honest=aliveNodes().filter(function(n){return !n.byz});
@@ -508,11 +508,11 @@ function pbftPropose(value){
           pbft.executed.push({seq:seq,value:value});
           honest.forEach(function(a){ a.log.push({term:pbft.view+1,value:value}); a.commit=a.log.length-1; });
           var byzNode=nodes.find(function(n){return n.byz});
-          if(byzNode) addEvent('☠ Byzantine Node '+(byzNode.id+1)+' ne galat value failayi, lekin honest majority ('+honest.length+') ne use ignore kar diya.','fault');
-          addEvent('✅ <b>EXECUTED:</b> <span class="mono">"'+value+'"</span> — Seq '+seq+' · '+honest.length+' honest nodes par apply. Byzantine hote hue bhi consensus bana.','commit');
+          if(byzNode) addEvent('Byzantine Node '+(byzNode.id+1)+' spread a false value, but the honest majority ('+honest.length+' nodes) ignored it.','fault');
+          addEvent('<b>EXECUTED:</b> <span class="mono">"'+value+'"</span> · Seq '+seq+' · applied on '+honest.length+' honest nodes. Consensus held with a Byzantine node in the cluster.','commit');
           broadcast(primary.id,'reply','Reply ✓');
-        } else addEvent('❌ Honest nodes quorum se kam ('+honest.length+') — execute nahi hua.','fault');
-        pbft.phase='Idle'; $('phasePill').textContent='Phase: Idle — next request ready';
+        } else addEvent('Honest nodes ('+honest.length+') are below quorum. Nothing was executed.','fault');
+        pbft.phase='Idle'; $('phasePill').textContent='Phase: Idle, ready for the next request';
         pbft.busy=false; renderAll();
       }, 800/speed);
       renderAll();
@@ -551,16 +551,16 @@ function renderNodes(){
     var d=document.createElement('button'); d.className='node '+stateClass(n)+(selected===n.id?' selected':'');
     d.style.left=pos.x+'px'; d.style.top=pos.y+'px';
     var isLeader = (mode==='raft'&&n.state==='leader')||(mode==='pbft'&&pbftPrimary()&&pbftPrimary().id===n.id);
-    d.innerHTML=(isLeader?'<span class="crown">👑</span>':'')+'<b>Node '+(n.id+1)+'</b><small>'+stateLabel(n)+'</small><span class="nlog">log: '+n.log.length+' · T'+(mode==='paxos'?Math.max(n.promised,1):n.term)+'</span>';
+    d.innerHTML='<b>Node '+(n.id+1)+'</b><small>'+stateLabel(n)+'</small><span class="nlog">log: '+n.log.length+' · T'+(mode==='paxos'?Math.max(n.promised,1):n.term)+'</span>';
     d.setAttribute('aria-label','Node '+(n.id+1)+' '+stateLabel(n));
     (function(id){ d.onclick=function(){ selected=id; renderAll(); }; })(n.id);
     c.appendChild(d);
   });
   // center
-  if(mode==='raft'){ var l=raftLeader(); $('centerBig').textContent='Term '+(l?l.term:nodes[0].term); $('centerSmall').innerHTML='majority = '+quorum()+' votes<br>'+(l?'Leader: Node '+(l.id+1):'leader nahi — election hoga'); }
-  if(mode==='paxos'){ $('centerBig').textContent='Ballot '+Math.max(paxos.ballot,1); $('centerSmall').innerHTML='chosen: '+paxos.chosen.length+' values<br>majority accept = pakka'; }
-  if(mode==='pbft'){ $('centerBig').textContent='View '+pbft.view; $('centerSmall').innerHTML='f = 1 Byzantine<br>bardasht · quorum '+quorum(); }
-  $('healthPill').textContent = partition ? '⚠ Partitioned (2 | '+(N-2)+')' : (aliveNodes().length<quorum() ? '⚠ Quorum lost!' : 'Healthy · '+aliveNodes().length+'/'+N+' alive');
+  if(mode==='raft'){ var l=raftLeader(); $('centerBig').textContent='Term '+(l?l.term:nodes[0].term); $('centerSmall').innerHTML='majority = '+quorum()+' votes<br>'+(l?'Leader: Node '+(l.id+1):'no leader, election due'); }
+  if(mode==='paxos'){ $('centerBig').textContent='Ballot '+Math.max(paxos.ballot,1); $('centerSmall').innerHTML='chosen: '+paxos.chosen.length+' values<br>majority accept = final'; }
+  if(mode==='pbft'){ $('centerBig').textContent='View '+pbft.view; $('centerSmall').innerHTML='tolerates f = 1 Byzantine<br>quorum '+quorum(); }
+  $('healthPill').textContent = partition ? 'Partitioned (2 | '+(N-2)+')' : (aliveNodes().length<quorum() ? 'Quorum lost' : 'Healthy · '+aliveNodes().length+'/'+N+' alive');
   $('healthPill').className='pill'+(partition||aliveNodes().length<quorum()?' warn':'');
 }
 function renderLogs(){
@@ -570,14 +570,14 @@ function renderLogs(){
     var entries = n.log.length? n.log.map(function(e,idx){
       var committed = idx<=n.commit;
       return '<span class="entry '+(committed?'committed':'uncommitted')+'">#'+(idx+1)+' · '+(mode==='paxos'?'B'+e.term:'T'+e.term)+' · '+e.value+'</span>';
-    }).join('') : '<span class="empty">khaali — abhi koi entry nahi</span>';
-    if(n.byz && mode==='pbft') entries+=' <span class="entry" style="border-color:var(--red);background:var(--red-bg)">FAKE value bheji thi ✗</span>';
-    row.innerHTML='<span class="who">Node '+(n.id+1)+(n.down?' 💀':'')+'</span><div class="entries">'+entries+'</div>';
+    }).join('') : '<span class="empty">empty, no entries yet</span>';
+    if(n.byz && mode==='pbft') entries+=' <span class="entry" style="border-color:var(--red);background:var(--red-bg)">FAKE value sent ✗</span>';
+    row.innerHTML='<span class="who">Node '+(n.id+1)+(n.down?' (down)':'')+'</span><div class="entries">'+entries+'</div>';
     wrap.appendChild(row);
   });
   // quorum viz
   var qv=$('quorumViz'); qv.innerHTML='';
-  nodes.forEach(function(n){ var d=document.createElement('div'); if(!n.down&&!n.byz) d.className='yes'; d.textContent='N'+(n.id+1)+(n.down?' ✗':n.byz?' ☠':' ✓'); qv.appendChild(d); });
+  nodes.forEach(function(n){ var d=document.createElement('div'); if(!n.down&&!n.byz) d.className='yes'; d.textContent='N'+(n.id+1)+(n.down?' ✗':n.byz?' ✗':' ✓'); qv.appendChild(d); });
 }
 function renderInspector(){
   var n=nodes[selected]; if(!n) return;
@@ -598,12 +598,12 @@ function renderInspector(){
   if(mode==='pbft'){
     rows+='<div class="kv"><span>Role</span><b>'+(pbftPrimary().id===n.id?'PRIMARY':'REPLICA')+'</b></div>';
     rows+='<div class="kv"><span>View</span><b>'+pbft.view+'</b></div>';
-    rows+='<div class="kv"><span>Byzantine?</span><b>'+(n.byz?'HAAN ☠':'Nahi')+'</b></div>';
+    rows+='<div class="kv"><span>Byzantine?</span><b>'+(n.byz?'Yes':'No')+'</b></div>';
     rows+='<div class="kv"><span>Phase</span><b>'+pbft.phase+'</b></div>';
   }
   rows+='<div class="kv"><span>Log entries</span><b>'+n.log.length+'</b></div>';
   rows+='<div class="kv"><span>Commit index</span><b>'+(n.commit+1)+' / '+n.log.length+'</b></div>';
-  rows+='<div class="kv"><span>Status</span><b>'+(n.down?'CRASHED 💀':'Alive')+'</b></div>';
+  rows+='<div class="kv"><span>Status</span><b>'+(n.down?'CRASHED':'Alive')+'</b></div>';
   $('inspector').innerHTML=rows;
   $('inspCrash').textContent=n.down?'Recover Node':'Crash Node';
 }
@@ -611,19 +611,19 @@ function renderStats(){
   $('liveLabel').textContent=(running?'Simulation running':'Paused')+' · Tick '+tick+' · '+mode.toUpperCase();
   if(mode==='raft'){ var l=raftLeader();
     $('stat1Label').textContent='Current Term'; $('stat1').textContent=l?l.term:Math.max.apply(null,nodes.map(function(n){return n.term}));
-    $('stat2Label').textContent='Leader'; $('stat2').textContent=l?'Node '+(l.id+1):'—'; $('stat2Sub').textContent=l?'heartbeat bhej raha hai':'election due hai';
-    $('stat4Label').textContent='Committed'; var c=l?l.commit+1:(nodes[0]?nodes[0].commit+1:0); $('stat4').textContent=c; $('stat4Sub').textContent='entries quorum par pakke';
-    if(!l) $('phasePill').textContent='Phase: Election chal raha hai'; else $('phasePill').textContent='Phase: Leader stable · Heartbeat';
+    $('stat2Label').textContent='Leader'; $('stat2').textContent=l?'Node '+(l.id+1):'—'; $('stat2Sub').textContent=l?'sending heartbeats':'election pending';
+    $('stat4Label').textContent='Committed'; var c=l?l.commit+1:(nodes[0]?nodes[0].commit+1:0); $('stat4').textContent=c; $('stat4Sub').textContent='entries locked on a quorum';
+    if(!l) $('phasePill').textContent='Phase: Election in progress'; else $('phasePill').textContent='Phase: Leader stable · Heartbeat';
   }
   if(mode==='paxos'){
-    $('stat1Label').textContent='Ballot'; $('stat1').textContent=Math.max(paxos.ballot,1); $('stat1Sub').textContent='har round bada ballot';
-    $('stat2Label').textContent='Proposer'; $('stat2').textContent='Rotating'; $('stat2Sub').textContent='har propose par agla node';
-    $('stat4Label').textContent='Chosen Values'; $('stat4').textContent=paxos.chosen.length; $('stat4Sub').textContent='jo kabhi badal nahi sakte';
+    $('stat1Label').textContent='Ballot'; $('stat1').textContent=Math.max(paxos.ballot,1); $('stat1Sub').textContent='a higher ballot every round';
+    $('stat2Label').textContent='Proposer'; $('stat2').textContent='Rotating'; $('stat2Sub').textContent='the next node proposes each time';
+    $('stat4Label').textContent='Chosen Values'; $('stat4').textContent=paxos.chosen.length; $('stat4Sub').textContent='can never change';
   }
   if(mode==='pbft'){
     $('stat1Label').textContent='View'; $('stat1').textContent=pbft.view; $('stat1Sub').textContent='primary = Node '+((pbft.view%N)+1);
-    $('stat2Label').textContent='Primary'; var p=pbftPrimary(); $('stat2').textContent=p?'Node '+(p.id+1):'—'; $('stat2Sub').textContent=p&&p.down?'DOWN — view change due':'Pre-Prepare yahi bhejta hai';
-    $('stat4Label').textContent='Executed'; $('stat4').textContent=pbft.executed.length; $('stat4Sub').textContent='requests apply hue';
+    $('stat2Label').textContent='Primary'; var p=pbftPrimary(); $('stat2').textContent=p?'Node '+(p.id+1):'—'; $('stat2Sub').textContent=p&&p.down?'DOWN, view change due':'sends the Pre-Prepare';
+    $('stat4Label').textContent='Executed'; $('stat4').textContent=pbft.executed.length; $('stat4Sub').textContent='requests applied';
   }
   $('statQuorum').textContent=quorum()+' / '+N;
   $('statElections').textContent=electionCount;
@@ -633,21 +633,21 @@ function renderAll(){ renderNodes(); renderLogs(); renderInspector(); renderStat
 
 /* ---------- mode content ---------- */
 var MODE_INFO={
-  raft:{title:'Raft Cluster — Leader Election & Log Replication', logTitle:'Replicated Log — har node ki copy', explainTitle:'Raft kaise kaam karta hai?', intro:'Teen kaam baar baar hote hain. Inhi teen se pura system banta hai.', hint:'Raft me request leader ke paas jati hai. Leader nahi hai to election ka wait karegi.', steps:[
-    ['Leader Election','Follower ko time par heartbeat nahi mila to wo candidate banta hai, term badhata hai aur vote mangta hai. Majority = leader.'],
-    ['Log Replication','Leader client ki entry apne log me likhta hai aur AppendEntries se sab followers ko bhejta hai.'],
-    ['Commit','Jab majority ke paas entry pahuch jaye, leader use commit karta hai aur sab ko batata hai. Committed entry kabhi gayab nahi hoti.'],
-    ['Safety','Purana leader wapas aaye to uska uncommitted data naye leader ke log se overwrite ho jata hai. Ek term me ek hi leader.']]},
-  paxos:{title:'Paxos Cluster — Proposer · Acceptor · Learner', logTitle:'Chosen Values — jo ek baar chosen, hamesha chosen', explainTitle:'Paxos kaise kaam karta hai?', intro:'Leader fixed nahi hota. Har value ke liye ek ballot (number) ke saath do-phase ki ladai hoti hai.', hint:'Paxos me koi bhi node proposer ban sakta hai. Bada ballot purane ballot ko hara deta hai.', steps:[
-    ['Phase 1a · Prepare','Proposer ek bada ballot number chun ke sab acceptors ko Prepare bhejta hai.'],
-    ['Phase 1b · Promise','Acceptor wada karta hai: isse chhota ballot ab kabhi accept nahi karunga. Purani accepted value bhi batata hai.'],
-    ['Phase 2 · Accept','Majority ke promise mile to proposer value bhejta hai. Agar purani value mili thi to wahi bhejni padegi — yahi safety hai.'],
-    ['Learn · Chosen','Majority accept = value CHOSEN. Uske baad koi dusri value usi slot par chosen ho hi nahi sakti.']]},
-  pbft:{title:'PBFT Cluster — Byzantine Fault Tolerance (f = 1)', logTitle:'Executed Requests — Byzantine ke bawjud ek hi sach', explainTitle:'PBFT kaise kaam karta hai?', intro:'Yaha node crash hi nahi, jhooth bhi bol sakta hai. Isliye ek nahi, teen phases me cross-check hota hai.', hint:'PBFT me primary request bhejta hai, phir sab replicas aapas me cross-verify karte hain. Node-3 ko Byzantine bana ke dekho.', steps:[
-    ['Pre-Prepare','Primary client request ko sequence number de ke sab replicas ko bhejta hai.'],
-    ['Prepare','Har replica dusre sab ko bolta hai "maine dekha". 2f prepares = sab ne ek hi request dekha, pakka.'],
-    ['Commit','Phir sab commit bhejte hain — proof ki prepare quorum sach me bana tha, koi ek jhooth nahi bol raha.'],
-    ['Execute & Reply','2f+1 commits ke baad request execute hoti hai. f jhoothe nodes bhi faisla nahi bigad sakte.']]}
+  raft:{title:'Raft Cluster: Leader Election and Log Replication', logTitle:'Replicated Log: every node keeps a copy', explainTitle:'How Raft works', intro:'Three things happen again and again. The whole system is built from them.', hint:'In Raft, the request goes to the leader. If there is no leader, it waits for an election.', steps:[
+    ['Leader Election','If a follower gets no heartbeat in time, it becomes a candidate, raises its term and asks for votes. A majority makes it leader.'],
+    ['Log Replication','The leader writes the client entry in its log and sends it to all followers with AppendEntries.'],
+    ['Commit','Once a majority holds the entry, the leader commits it and tells everyone. A committed entry is never lost.'],
+    ['Safety','If an old leader returns, its uncommitted entries are overwritten by the new leader\u2019s log. One term, one leader.']]},
+  paxos:{title:'Paxos Cluster: Proposer, Acceptor, Learner', logTitle:'Chosen Values: once chosen, always chosen', explainTitle:'How Paxos works', intro:'There is no fixed leader. Every value is decided in two phases, under a ballot number.', hint:'In Paxos, any node can be a proposer. A higher ballot beats a lower one.', steps:[
+    ['Phase 1a: Prepare','The proposer picks a higher ballot number and sends Prepare to all acceptors.'],
+    ['Phase 1b: Promise','An acceptor promises never to accept a lower ballot again, and reports any value it already accepted.'],
+    ['Phase 2: Accept','With a majority of promises, the proposer sends its value. If an older value came back, it must send that one. That is the safety rule.'],
+    ['Learn: Chosen','A majority accepting means the value is CHOSEN. No other value can ever be chosen for that slot.']]},
+  pbft:{title:'PBFT Cluster: Byzantine Fault Tolerance (f = 1)', logTitle:'Executed Requests: one truth, Byzantine nodes included', explainTitle:'How PBFT works', intro:'Here a node can do worse than crash: it can lie. So every request is cross-checked in three phases.', hint:'In PBFT, the primary sends the request, then all replicas cross-verify with each other. Make Node 3 Byzantine and watch.', steps:[
+    ['Pre-Prepare','The primary gives the client request a sequence number and broadcasts it to all replicas.'],
+    ['Prepare','Every replica tells the others it saw the request. 2f prepares prove everyone saw the same request.'],
+    ['Commit','Replicas then exchange commits, proof that the prepare quorum really formed and no single node is lying about it.'],
+    ['Execute and Reply','After 2f+1 commits, the request executes. Even f lying nodes cannot change the outcome.']]}
 };
 function applyMode(){
   var info=MODE_INFO[mode];
@@ -669,36 +669,36 @@ function startTimer(){ stopTimer(); timer=setInterval(function(){ if(running) lo
 function stopTimer(){ if(timer) clearInterval(timer); }
 
 /* ---------- controls ---------- */
-document.querySelectorAll('.mode-btn').forEach(function(b){ b.onclick=function(){ mode=b.dataset.mode; makeNodes(); applyMode(); addEvent('<b>'+mode.toUpperCase()+' mode</b> shuru — cluster reset ho gaya. '+MODE_INFO[mode].intro,'election'); renderAll(); }; });
-$('playBtn').onclick=function(){ running=!running; $('playBtn').textContent=running?'⏸ Pause':'▶ Play'; renderStats(); };
+document.querySelectorAll('.mode-btn').forEach(function(b){ b.onclick=function(){ mode=b.dataset.mode; makeNodes(); applyMode(); addEvent('<b>'+mode.toUpperCase()+' mode</b> started, cluster reset. '+MODE_INFO[mode].intro,'election'); renderAll(); }; });
+$('playBtn').onclick=function(){ running=!running; $('playBtn').textContent=running?'Pause':'Play'; renderStats(); };
 $('stepBtn').onclick=function(){ if(mode==='raft') raftTick(); else tick++; renderAll(); };
-$('resetBtn').onclick=function(){ makeNodes(); addEvent('Cluster reset — sab nodes follower, log khaali, Term 1 se shuru.',''); renderAll(); };
-$('sizeSeg').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ N=parseInt(b.dataset.n); $('sizeSeg').querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); makeNodes(); addEvent('Cluster size ab <b>'+N+' nodes</b> — quorum '+quorum()+' lagega.',''); renderAll(); }; });
+$('resetBtn').onclick=function(){ makeNodes(); addEvent('Cluster reset: all nodes are followers, logs are empty, back to Term 1.',''); renderAll(); };
+$('sizeSeg').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ N=parseInt(b.dataset.n); $('sizeSeg').querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); makeNodes(); addEvent('Cluster size is now <b>'+N+' nodes</b>. Quorum is '+quorum()+'.',''); renderAll(); }; });
 $('speed').oninput=function(){ speed=parseFloat(this.value); $('speedVal').textContent=speed.toFixed(1)+'×'; };
-$('loss').oninput=function(){ loss=parseInt(this.value); $('lossVal').textContent=loss+'%'; if(loss>0) addEvent('Packet loss '+loss+'% set — kuch messages raste me girenge, consensus retry karega.','fault'); };
+$('loss').oninput=function(){ loss=parseInt(this.value); $('lossVal').textContent=loss+'%'; if(loss>0) addEvent('Packet loss set to '+loss+'%. Some messages will drop on the way; consensus will retry.','fault'); };
 document.querySelectorAll('.chip').forEach(function(ch){ ch.onclick=function(){ $('proposeInput').value=ch.dataset.val; }; });
 $('proposeBtn').onclick=function(){
   var v=$('proposeInput').value.trim()||'SET x = 1';
   if(mode==='raft') raftPropose(v); else if(mode==='paxos') paxosPropose(v); else pbftPropose(v);
   renderAll();
 };
-function crashNode(id){ var n=nodes[id]; n.down=true; if(n.state==='leader'){ addEvent('💥 <b>Leader Node '+(id+1)+' CRASH!</b> Heartbeat band — followers ko pata chalega, naya election hoga.','fault'); } else addEvent('💥 Node '+(id+1)+' crash ho gaya. Ab '+aliveNodes().length+' nodes alive, quorum '+quorum()+' hai.','fault'); }
+function crashNode(id){ var n=nodes[id]; n.down=true; if(n.state==='leader'){ addEvent('<b>Leader Node '+(id+1)+' crashed.</b> Heartbeats have stopped. Followers will notice and call an election.','fault'); } else addEvent('Node '+(id+1)+' crashed. '+aliveNodes().length+' nodes are alive; quorum is '+quorum()+'.','fault'); }
 $('crashBtn').onclick=function(){ var alive=aliveNodes(); if(!alive.length) return; crashNode(alive[Math.floor(Math.random()*alive.length)].id); renderAll(); };
-$('healBtn').onclick=function(){ nodes.forEach(function(n){ n.down=false; n.timeout=randTimeout(); if(mode==='raft'&&n.state==='leader') n.state='follower'; }); addEvent('✚ Sab nodes heal ho gaye. Wapas aaya node leader ke log se sync karega.','commit'); if(mode==='raft') { var l=raftLeader(); if(l) raftHeartbeat(l); } renderAll(); };
-$('partitionBtn').onclick=function(){ partition=!partition; this.textContent='✂ Network Partition: '+(partition?'ON (2 | '+(N-2)+')':'OFF'); if(partition) addEvent('✂ <b>PARTITION!</b> Node 1–2 alag, baki alag. Chhota group (2) quorum (3) nahi bana sakta — waha koi commit nahi hoga. Bada group chalta rahega.','fault'); else addEvent('Network heal — partition khatam. Dono hisse phir sync karenge.','commit'); renderAll(); };
-$('byzBtn').onclick=function(){ var n=nodes[2]||nodes[0]; n.byz=!n.byz; pbft.byzId=n.byz?n.id:-1; this.textContent=n.byz?'☠ Node-3 Byzantine HAI — band karo':'☠ Make Node-3 Byzantine'; addEvent(n.byz?'☠ <b>Node 3 Byzantine ban gaya</b> — ye galat value failayega aur jhoothe messages bhejega. Dekho honest majority use kaise harati hai.':'Node 3 phir honest ho gaya.','fault'); renderAll(); };
-$('inspCrash').onclick=function(){ var n=nodes[selected]; if(n.down){ n.down=false; n.timeout=randTimeout(); addEvent('Node '+(selected+1)+' recover ho gaya.','commit'); } else crashNode(selected); renderAll(); };
-$('inspStepDown').onclick=function(){ var n=nodes[selected]; if(mode==='raft'&&n.state==='leader'){ n.state='follower'; n.timeout=randTimeout(); addEvent('Node '+(selected+1)+' leader se step down — naya election hoga.','election'); } else if(mode==='pbft'){ pbft.view++; addEvent('View change! Naya view '+pbft.view+', primary ab Node '+((pbft.view%N)+1)+'.','election'); } else addEvent('Ye node leader/primary nahi hai — step down ka koi matlab nahi.',''); renderAll(); };
+$('healBtn').onclick=function(){ nodes.forEach(function(n){ n.down=false; n.timeout=randTimeout(); if(mode==='raft'&&n.state==='leader') n.state='follower'; }); addEvent('All nodes healed. A returning node syncs its log from the leader.','commit'); if(mode==='raft') { var l=raftLeader(); if(l) raftHeartbeat(l); } renderAll(); };
+$('partitionBtn').onclick=function(){ partition=!partition; this.textContent='Network Partition: '+(partition?'ON (2 | '+(N-2)+')':'OFF'); if(partition) addEvent('<b>Partition.</b> Nodes 1 and 2 are cut off from the rest. The small group (2) cannot reach quorum (3), so nothing commits there. The larger group keeps working.','fault'); else addEvent('Network healed, partition over. Both sides will sync again.','commit'); renderAll(); };
+$('byzBtn').onclick=function(){ var n=nodes[2]||nodes[0]; n.byz=!n.byz; pbft.byzId=n.byz?n.id:-1; this.textContent=n.byz?'Node 3 is Byzantine: Turn Off':'Make Node 3 Byzantine'; addEvent(n.byz?'<b>Node 3 is now Byzantine.</b> It will spread a false value and send lying messages. Watch the honest majority defeat it.':'Node 3 is honest again.','fault'); renderAll(); };
+$('inspCrash').onclick=function(){ var n=nodes[selected]; if(n.down){ n.down=false; n.timeout=randTimeout(); addEvent('Node '+(selected+1)+' recovered.','commit'); } else crashNode(selected); renderAll(); };
+$('inspStepDown').onclick=function(){ var n=nodes[selected]; if(mode==='raft'&&n.state==='leader'){ n.state='follower'; n.timeout=randTimeout(); addEvent('Node '+(selected+1)+' stepped down as leader. A new election will follow.','election'); } else if(mode==='pbft'){ pbft.view++; addEvent('View change. New view '+pbft.view+'; the primary is now Node '+((pbft.view%N)+1)+'.','election'); } else addEvent('This node is not a leader or primary, so there is nothing to step down from.',''); renderAll(); };
 /* scenarios */
-$('scLeader').onclick=function(){ if(mode!=='raft'){ mode='raft'; makeNodes(); applyMode(); } var l=raftLeader(); if(l) crashNode(l.id); else addEvent('Leader abhi bana nahi — 2 second ruk ke phir dabao.',''); renderAll(); };
+$('scLeader').onclick=function(){ if(mode!=='raft'){ mode='raft'; makeNodes(); applyMode(); } var l=raftLeader(); if(l) crashNode(l.id); else addEvent('No leader has been elected yet. Wait a couple of seconds and try again.',''); renderAll(); };
 $('scPartition').onclick=function(){ if(!partition) $('partitionBtn').click(); };
-$('scByz').onclick=function(){ if(mode!=='pbft'){ mode='pbft'; makeNodes(); applyMode(); addEvent('<b>PBFT mode</b> — ab Byzantine scenario chalao.','election'); } if(nodes[2]&&!nodes[2].byz) $('byzBtn').click(); setTimeout(function(){ pbftPropose('TRANSFER ₹100 A→B'); },400); renderAll(); };
+$('scByz').onclick=function(){ if(mode!=='pbft'){ mode='pbft'; makeNodes(); applyMode(); addEvent('<b>PBFT mode.</b> Now running the Byzantine scenario.','election'); } if(nodes[2]&&!nodes[2].byz) $('byzBtn').click(); setTimeout(function(){ pbftPropose('TRANSFER ₹100 A→B'); },400); renderAll(); };
 window.addEventListener('resize', function(){ renderNodes(); });
 
 /* ---------- boot ---------- */
 makeNodes(); applyMode();
-addEvent('Cluster boot — 5 nodes, sab follower, Term 1. Election timeout chal raha hai, pehla leader khud ban jayega.','election');
-addEvent('Upar se algorithm badal sakte ho: Raft (practical), Paxos (theory), PBFT (Byzantine). Teeno me quorum ka khel ek hi hai.','');
+addEvent('Cluster booted: 5 nodes, all followers, Term 1. Election timeouts are running; the first leader will be elected shortly.','election');
+addEvent('Switch algorithms at the top: Raft (practical), Paxos (theory), PBFT (Byzantine). All three run on the same quorum rule.','');
 renderAll(); startTimer();
 // first proposal demo after leader settles
 setTimeout(function(){ if(mode==='raft') raftPropose('SET balance = 500'); }, 2600);
